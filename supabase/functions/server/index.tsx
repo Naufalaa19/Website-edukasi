@@ -5,8 +5,6 @@ import * as kv from "./kv_store.tsx";
 
 const app = new Hono();
 
-const ADMIN_PASSWORD = "karanggigi2025";
-
 // Enable logger
 app.use('*', logger(console.log));
 
@@ -58,30 +56,9 @@ app.post("/make-server-be29dd90/visitors", async (c) => {
   }
 });
 
-// GET /visitors — Get all visitors (requires admin password)
-app.get("/make-server-be29dd90/visitors", async (c) => {
-  try {
-    const password = c.req.query("password");
-    if (password !== ADMIN_PASSWORD) {
-      return c.json({ error: "Password admin salah." }, 401);
-    }
-
-    const records = await kv.getByPrefix("visitor:");
-    const visitors = records
-      .map((r: string) => {
-        try { return JSON.parse(r); } catch { return null; }
-      })
-      .filter(Boolean)
-      .sort((a: { visitedAt: string }, b: { visitedAt: string }) =>
-        new Date(b.visitedAt).getTime() - new Date(a.visitedAt).getTime()
-      );
-
-    return c.json({ success: true, visitors, total: visitors.length });
-  } catch (err) {
-    console.log("Error fetching visitors:", err);
-    return c.json({ error: `Gagal mengambil data pengunjung: ${err}` }, 500);
-  }
-});
+app.get("/make-server-be29dd90/visitors", (c) =>
+  c.json({ error: "Laporan lama sudah dinonaktifkan." }, 410)
+);
 
 // ─── KOMENTAR ROUTES ─────────────────────────────────────────────────────────
 
@@ -329,35 +306,8 @@ app.get("/make-server-be29dd90/results/me", async (c) => {
   }
 });
 
-// GET /admin/report — rekap responden (butuh password admin)
-app.get("/make-server-be29dd90/admin/report", async (c) => {
-  try {
-    if (c.req.query("password") !== ADMIN_PASSWORD) return c.json({ error: "Password admin salah." }, 401);
-    const users = (await kv.getByPrefix("user:")).map(parse).filter((u: any) => u && u.email);
-    const logins = (await kv.getByPrefix("login:")).map(parse).filter(Boolean);
-    const results = (await kv.getByPrefix("result:")).map(parse).filter(Boolean);
-    const rows = users.map((u: any) => {
-      const myLogins = logins.filter((l: any) => l.userId === u.id).sort((a: any, b: any) => b.at.localeCompare(a.at));
-      const mine = results.filter((r: any) => r.userId === u.id).sort((a: any, b: any) => a.at.localeCompare(b.at));
-      const pre = mine.filter((r: any) => r.type === "pretest");
-      const post = mine.filter((r: any) => r.type === "posttest");
-      const slim = (r: any) => (r ? { score: r.score, total: r.total, at: r.at } : null);
-      return {
-        id: u.id, name: u.name, email: u.email, institution: u.institution, city: u.city,
-        registeredAt: u.createdAt,
-        loginCount: myLogins.length,
-        lastLogin: myLogins[0]?.at || null,
-        pretest: slim(pre[0]),
-        posttest: slim(post[post.length - 1]),
-        posttestAttempts: post.length,
-      };
-    }).sort((a: any, b: any) => (b.lastLogin || "").localeCompare(a.lastLogin || ""));
-    const loginLog = logins.sort((a: any, b: any) => b.at.localeCompare(a.at)).slice(0, 300);
-    return c.json({ success: true, rows, loginLog });
-  } catch (err) {
-    console.log("Error report:", err);
-    return c.json({ error: `Gagal membuat laporan: ${err}` }, 500);
-  }
-});
+app.get("/make-server-be29dd90/admin/report", (c) =>
+  c.json({ error: "Gunakan panel admin berbasis akun." }, 410)
+);
 
 Deno.serve(app.fetch);

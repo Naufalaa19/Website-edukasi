@@ -1,22 +1,14 @@
-import { Mail, Phone, MapPin, Facebook, Instagram, Youtube } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import { Link } from 'react-router';
+import { materialGroups } from '../data/validatedMaterials';
 
 const quickLinks = [
   { label: 'Beranda', href: '/' },
-  { label: 'Materi Edukasi', href: '/#materi' },
+  { label: 'Materi Edukasi', href: '/materi' },
   { label: 'Games Gigi', href: '/games' },
   { label: 'Quiz Kesehatan', href: '/quiz' },
   { label: 'Papan Komentar', href: '/komentar' },
   { label: 'FAQ', href: '/#faq' },
-];
-
-const materials = [
-  'Karies & Gigi Berlubang',
-  'Gingivitis & Periodontitis',
-  'Karang Gigi & Scaling',
-  'Gigi Sensitif',
-  'Kesehatan Gigi Anak',
-  'Nutrisi & Kesehatan Gigi',
 ];
 
 export function Footer() {
@@ -41,22 +33,6 @@ export function Footer() {
               Portal edukasi kesehatan gigi dan mulut terpercaya untuk masyarakat Indonesia.
               Kami berkomitmen menyebarkan informasi yang akurat dan mudah dipahami.
             </p>
-            <div className="flex gap-3">
-              {[
-                { icon: Facebook, label: 'Facebook' },
-                { icon: Instagram, label: 'Instagram' },
-                { icon: Youtube, label: 'YouTube' },
-              ].map(({ icon: Icon, label }) => (
-                <a
-                  key={label}
-                  href="#"
-                  aria-label={label}
-                  className="w-9 h-9 bg-gray-800 hover:bg-teal-600 rounded-full flex items-center justify-center transition-colors"
-                >
-                  <Icon size={15} />
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -85,14 +61,14 @@ export function Footer() {
               Topik Materi
             </h3>
             <ul className="space-y-2.5">
-              {materials.map((m) => (
-                <li key={m}>
+              {materialGroups.map(({ title }, index) => (
+                <li key={title}>
                   <Link
-                    to="/#materi"
+                    to={`/materi#kelompok-${index + 1}`}
                     className="text-gray-400 hover:text-teal-400 text-sm transition-colors flex items-center gap-2"
                   >
                     <span className="w-1 h-1 bg-teal-500 rounded-full"></span>
-                    {m}
+                    {title}
                   </Link>
                 </li>
               ))}
@@ -111,30 +87,14 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-3">
                 <Phone size={16} className="text-teal-500 flex-shrink-0" />
-                <span className="text-gray-400 text-sm">085721574807</span>
+                <a href="tel:+6285721574807" className="text-gray-400 text-sm hover:text-teal-400">085721574807</a>
               </div>
               <div className="flex items-center gap-3">
                 <Mail size={16} className="text-teal-500 flex-shrink-0" />
-                <span className="text-gray-400 text-sm">naufal06102003@gmail.com</span>
+                <a href="mailto:naufal06102003@gmail.com" className="text-gray-400 text-sm hover:text-teal-400">naufal06102003@gmail.com</a>
               </div>
             </div>
 
-            {/* Newsletter */}
-            <div>
-              <p className="text-gray-300 text-sm mb-3">
-                Dapatkan tips gigi sehat di email Anda:
-              </p>
-              <div className="flex gap-2">
-                <input
-                  type="email"
-                  placeholder="Masukkan email Anda"
-                  className="flex-1 bg-gray-800 border border-gray-700 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-teal-500 transition-colors"
-                />
-                <button className="bg-teal-600 hover:bg-teal-500 text-white px-4 py-2 rounded-xl text-sm transition-colors flex-shrink-0">
-                  Kirim
-                </button>
-              </div>
-            </div>
           </div>
         </div>
 

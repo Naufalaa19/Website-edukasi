@@ -1,15 +1,21 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { Users, Lock, Search, Download, RefreshCw, Shield, LogOut, ClipboardCheck, LogIn, TrendingUp, UserCheck } from 'lucide-react';
+import { Users, BookOpen, Search, Download, RefreshCw, Shield, LogOut, ClipboardCheck, LogIn, TrendingUp, UserCheck } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
+import { useAuth } from '../lib/auth';
+import { materials } from '../data/validatedMaterials';
 
 interface Score { score: number; total: number; at: string }
 interface Row {
   id: string; name: string; email: string; institution?: string; city?: string;
   registeredAt: string; loginCount: number; lastLogin: string | null;
   pretest: Score | null; posttest: Score | null; posttestAttempts: number;
+  materialsRead: { id: string; at: string }[];
 }
 interface LoginEntry { name: string; email: string; at: string; provider?: string; isRegister?: boolean }
+interface Report { rows: Row[]; loginLog: LoginEntry[] }
+const noReport: Report = { rows: [], loginLog: [] };
+const titles = new Map(materials.map(({ id, title }) => [id, title]));
 
 const fmt = (iso?: string | null) =>
   iso ? new Date(iso).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
@@ -17,31 +23,37 @@ const fmt = (iso?: string | null) =>
 const cat = (s: number) => (s >= 36 ? 'Sangat Baik' : s >= 28 ? 'Baik' : s >= 20 ? 'Cukup' : 'Perlu Ditingkatkan');
 
 export default function AdminVisitors() {
-  const [password, setPassword] = useState('');
-  const [authed, setAuthed] = useState(false);
-  const [rows, setRows] = useState<Row[]>([]);
-  const [log, setLog] = useState<LoginEntry[]>([]);
-  const [loading, setLoading] = useState(false);
+  const { user, logout } = useAuth();
+  const uid = user?.id;
+  const [report, setReport] = useState<{ uid: string; data: Report }>();
+  const [loading, setLoading] = useState(true);
+  const [refresh, setRefresh] = useState(0);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
-  const [tab, setTab] = useState<'nilai' | 'login'>('nilai');
+  const [tab, setTab] = useState<'nilai' | 'login' | 'materi'>('nilai');
+  const allowed = !!report && report.uid === uid;
+  const { rows, loginLog: log } = allowed ? report.data : noReport;
 
-  async function load(pw = password) {
+  useEffect(() => {
+    if (!uid) return;
+    const controller = new AbortController();
     setLoading(true);
     setError('');
-    try {
-      const { data, error: err } = await supabase.rpc('admin_report', { p_password: pw });
-      if (err) throw new Error(/Password admin salah/.test(err.message) ? 'Password admin salah.' : /admin_report|schema cache/.test(err.message) ? 'Fungsi admin_report belum dibuat. Jalankan supabase/schema.sql di SQL Editor.' : err.message);
-      const d = data as { rows: Row[]; loginLog: LoginEntry[] };
-      setRows(d.rows || []);
-      setLog(d.loginLog || []);
-      setAuthed(true);
-    } catch (e: any) {
-      setError(e.message || 'Terjadi kesalahan.');
-    } finally {
+    void (async () => {
+      const { data, error: err } = await supabase.rpc('admin_report').abortSignal(controller.signal);
+      if (controller.signal.aborted) return;
+      if (err) {
+        setReport(undefined);
+        setError(err.code === '42501' ? 'Akun ini tidak memiliki akses admin.' :
+          err.code === 'PGRST202' ? 'Dashboard belum diaktifkan. Jalankan supabase/admin-monitoring.sql.' :
+          'Laporan tidak dapat dimuat. Periksa koneksi lalu coba lagi.');
+      } else {
+        setReport({ uid, data: data as Report });
+      }
       setLoading(false);
-    }
-  }
+    })();
+    return () => controller.abort();
+  }, [uid, refresh]);
 
   const filtered = useMemo(() => {
     const q = search.toLowerCase();
@@ -53,6 +65,8 @@ export default function AdminVisitors() {
     const avg = (xs: number[]) => (xs.length ? (xs.reduce((a, b) => a + b, 0) / xs.length).toFixed(1) : '—');
     return {
       total: rows.length,
+      loggedIn: rows.filter((r) => r.lastLogin).length,
+      reading: rows.filter((r) => r.materialsRead.length).length,
       pre: rows.filter((r) => r.pretest).length,
       post: rows.filter((r) => r.posttest).length,
       avgPre: avg(rows.filter((r) => r.pretest).map((r) => r.pretest!.score)),
@@ -62,40 +76,41 @@ export default function AdminVisitors() {
   }, [rows]);
 
   function exportCSV() {
-    const head = ['No', 'Nama', 'Email', 'Instansi', 'Kota', 'Terdaftar', 'Jumlah Login', 'Login Terakhir', 'Nilai Pretest', 'Waktu Pretest', 'Nilai Posttest', 'Waktu Posttest', 'Selisih', 'Kategori Posttest'];
+    const head = ['No', 'Nama', 'Email', 'Instansi', 'Kota', 'Terdaftar', 'Login Tercatat', 'Login Terakhir', 'Nilai Pretest', 'Waktu Pretest', 'Nilai Posttest', 'Waktu Posttest', 'Selisih', 'Kategori Posttest', 'Jumlah Materi Dikonfirmasi', 'Materi dan Waktu Konfirmasi'];
     const body = filtered.map((r, i) => [
       i + 1, r.name, r.email, r.institution || '', r.city || '', fmt(r.registeredAt), r.loginCount, fmt(r.lastLogin),
       r.pretest?.score ?? '', fmt(r.pretest?.at), r.posttest?.score ?? '', fmt(r.posttest?.at),
       r.pretest && r.posttest ? r.posttest.score - r.pretest.score : '', r.posttest ? cat(r.posttest.score) : '',
+      r.materialsRead.length, r.materialsRead.map((m) => `${titles.get(m.id) ?? m.id} (${fmt(m.at)})`).join('; '),
     ]);
-    const csv = '\ufeff' + [head, ...body].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const csv = '\ufeff' + [head, ...body].map((r) => r.map((c) => {
+      const value = typeof c === 'string' && /^[\s\uFEFF]*[=+@-]|^[\t\r\n]/.test(c) ? `'${c}` : String(c);
+      return `"${value.replace(/"/g, '""')}"`;
+    }).join(',')).join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
     a.download = `nilai-responden-karanggigi-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 0);
   }
 
-  if (!authed) {
+  if (!allowed) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-teal-50 to-emerald-50 flex items-center justify-center p-4">
         <div className="w-full max-w-sm bg-white rounded-3xl shadow-xl overflow-hidden">
           <div className="bg-gradient-to-br from-teal-600 to-emerald-600 px-8 py-8 text-center text-white">
             <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4"><Shield size={30} /></div>
             <h1 className="text-xl font-bold">Panel Peneliti</h1>
-            <p className="text-teal-100 text-sm mt-1">Login responden & nilai pretest/posttest</p>
+            <p className="text-teal-100 text-sm mt-1">Pemantauan responden KarangGigiEdu</p>
           </div>
-          <form onSubmit={(e) => { e.preventDefault(); load(); }} className="px-8 py-6 space-y-4">
-            <div className="relative">
-              <Lock size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-              <input type="password" value={password} onChange={(e) => { setPassword(e.target.value); setError(''); }} placeholder="Password admin"
-                className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-400" />
+          <div className="space-y-4 p-6 text-center text-sm">
+            {loading ? <p role="status">Memeriksa akses…</p> : <p role="alert" className="text-red-700">{error}</p>}
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link to="/" className="text-teal-700 hover:underline">Kembali ke situs</Link>
+              {!loading && <button onClick={() => setRefresh((n) => n + 1)} className="text-teal-700 hover:underline">Coba lagi</button>}
+              <button onClick={logout} className="text-teal-700 hover:underline">Keluar</button>
             </div>
-            {error && <p className="text-red-500 text-xs text-center">{error}</p>}
-            <button disabled={loading || !password} className="w-full bg-teal-600 hover:bg-teal-700 disabled:bg-teal-300 text-white py-2.5 rounded-xl font-semibold text-sm">
-              {loading ? 'Memuat…' : 'Masuk'}
-            </button>
-            <div className="text-center"><Link to="/" className="text-xs text-teal-600 hover:underline">← Kembali ke Website</Link></div>
-          </form>
+          </div>
         </div>
       </div>
     );
@@ -118,23 +133,26 @@ export default function AdminVisitors() {
             <div className="w-9 h-9 bg-teal-100 rounded-xl flex items-center justify-center"><ClipboardCheck size={18} className="text-teal-600" /></div>
             <div>
               <h1 className="font-bold text-gray-900 text-sm">Panel Peneliti — KarangGigiEdu</h1>
-              <p className="text-gray-400 text-xs">Responden, login, dan nilai tes</p>
+              <p className="text-gray-500 text-xs">Login, bacaan, dan hasil kuesioner</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={() => load()} className="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-gray-600 px-3 py-2 rounded-xl text-xs font-medium">
+            <button disabled={loading} onClick={() => setRefresh((n) => n + 1)} className="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-gray-600 px-3 py-2 rounded-xl text-xs font-medium">
               <RefreshCw size={13} className={loading ? 'animate-spin' : ''} />Refresh
             </button>
             <button onClick={exportCSV} className="flex items-center gap-1.5 bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 rounded-xl text-xs font-medium"><Download size={13} />Export CSV</button>
-            <button onClick={() => { setAuthed(false); setPassword(''); setRows([]); }} className="text-gray-400 hover:text-gray-600 p-2" aria-label="Keluar"><LogOut size={14} /></button>
+            <Link to="/komentar" className="px-3 py-2 text-xs font-medium text-teal-700 hover:underline">Komentar</Link>
+            <button onClick={logout} className="text-gray-600 hover:text-gray-800 p-2" aria-label="Keluar"><LogOut size={14} /></button>
           </div>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 py-6 space-y-5">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-3">
           {[
             { l: 'Responden Terdaftar', v: stats.total, i: Users, c: 'text-teal-600' },
+            { l: 'Pernah Masuk', v: stats.loggedIn, i: LogIn, c: 'text-teal-700' },
+            { l: 'Konfirmasi Bacaan', v: stats.reading, i: BookOpen, c: 'text-teal-700' },
             { l: 'Selesai Pretest', v: stats.pre, i: UserCheck, c: 'text-sky-600' },
             { l: 'Selesai Posttest', v: stats.post, i: UserCheck, c: 'text-indigo-600' },
             { l: 'Rata-rata Pre → Post', v: `${stats.avgPre} → ${stats.avgPost}`, i: TrendingUp, c: 'text-amber-600' },
@@ -148,8 +166,8 @@ export default function AdminVisitors() {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
-          <div className="inline-flex p-1 bg-white border border-gray-200 rounded-xl self-start">
-            {([['nilai', 'Nilai Responden', ClipboardCheck], ['login', 'Riwayat Login', LogIn]] as const).map(([k, l, I]) => (
+          <div className="inline-flex flex-wrap p-1 bg-white border border-gray-200 rounded-xl self-start">
+            {([['nilai', 'Nilai Responden', ClipboardCheck], ['materi', 'Bacaan Materi', BookOpen], ['login', 'Riwayat Login', LogIn]] as const).map(([k, l, I]) => (
               <button key={k} onClick={() => setTab(k)} className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium ${tab === k ? 'bg-teal-600 text-white' : 'text-gray-500'}`}><I size={14} />{l}</button>
             ))}
           </div>
@@ -195,6 +213,26 @@ export default function AdminVisitors() {
               Pretest = percobaan pertama · Posttest = percobaan terbaru · Skor maksimal 40
             </p>
           </div>
+        ) : tab === 'materi' ? (
+          <section className="rounded-2xl border border-gray-100 bg-white p-5">
+            <h2 className="font-bold text-gray-900">Bacaan per responden</h2>
+            <p className="mb-4 mt-1 text-sm text-gray-600">Status berasal dari konfirmasi responden, bukan hanya dari kunjungan halaman.</p>
+            {!filtered.length && <p className="text-sm text-gray-600">Tidak ada responden yang cocok.</p>}
+            <div className="divide-y divide-gray-100">
+              {filtered.map((r) => (
+                <details key={r.id} className="py-3">
+                  <summary className="cursor-pointer text-sm text-gray-800">
+                    <strong>{r.name}</strong> · {r.email} · {r.materialsRead.length}/{materials.length} materi
+                  </summary>
+                  {r.materialsRead.length ? (
+                    <ul className="mt-3 space-y-2 pl-4 text-sm text-gray-700">
+                      {r.materialsRead.map((m) => <li key={m.id}>{titles.get(m.id) ?? m.id} <span className="text-xs text-gray-500">· {fmt(m.at)}</span></li>)}
+                    </ul>
+                  ) : <p className="mt-2 pl-4 text-sm text-gray-600">Belum ada konfirmasi bacaan.</p>}
+                </details>
+              ))}
+            </div>
+          </section>
         ) : (
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-x-auto">
             <table className="w-full text-sm">
@@ -211,6 +249,7 @@ export default function AdminVisitors() {
                 {log.length === 0 && <tr><td colSpan={4} className="text-center py-14 text-gray-400">Belum ada aktivitas login.</td></tr>}
               </tbody>
             </table>
+            <p className="px-4 py-3 text-xs text-gray-500">Menampilkan hingga 300 kejadian login yang terekam aplikasi.</p>
           </div>
         )}
       </div>

@@ -7,10 +7,9 @@ import { Tips } from '../components/Tips';
 import { Gallery } from '../components/Gallery';
 import { FAQ } from '../components/FAQ';
 import { Footer } from '../components/Footer';
-import { CourseCard } from '../components/CourseCard';
 import { WHOStandards } from '../components/WHOStandards';
 import { ParentHub } from '../components/ParentHub';
-import { articles } from '../data/articles';
+import { MaterialCatalog } from './MaterialLibrary';
 import { Gamepad2, HelpCircle, MessageSquare, ChevronRight, ClipboardList } from 'lucide-react';
 
 const interactiveFeatures = [
@@ -99,40 +98,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Materi Section */}
-      <section id="materi" className="py-20 px-4 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14">
-            <div className="inline-flex items-center gap-2 bg-teal-50 text-teal-700 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
-              Materi Edukasi
-            </div>
-            <h2 className="text-gray-900 mb-4" style={{ fontSize: '2.25rem', fontWeight: 700 }}>
-              Artikel & Materi Kesehatan Gigi
-            </h2>
-            <p className="text-gray-500 text-lg max-w-2xl mx-auto">
-              Kumpulan artikel dan panduan lengkap tentang kesehatan gigi dan mulut yang ditulis oleh dokter gigi berpengalaman
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {articles.map((article) => (
-              <Link key={article.id} to={`/materi/${article.id}`} className="block">
-                <CourseCard
-                  title={article.title}
-                  description={article.description}
-                  author={article.author}
-                  readers={article.readers}
-                  rating={article.rating}
-                  category={article.category}
-                  image={article.image}
-                  isFree={article.isFree}
-                  forParents={article.forParents}
-                />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <MaterialCatalog preview />
 
       <Features />
       <WHOStandards />

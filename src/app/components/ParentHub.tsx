@@ -1,6 +1,6 @@
-import { ArrowRight, BookOpen, Heart, Star, Shield } from 'lucide-react';
+import { ArrowRight, Heart, Shield } from 'lucide-react';
 import { Link } from 'react-router';
-import { articles } from '../data/articles';
+import { materials } from '../data/validatedMaterials';
 
 const tools = [
   {
@@ -41,14 +41,9 @@ const tools = [
   },
 ];
 
-const parentArticles = articles.filter(a => a.forParents).slice(0, 4);
-
-const ageGroups = [
-  { emoji: '👶', label: '0–2 Tahun', desc: 'Gigi bayi & ECC', color: 'bg-rose-50 border-rose-200', badge: 'bg-rose-100 text-rose-700', articles: ['gigi-bayi', 'karies-botol'] },
-  { emoji: '🧒', label: '3–5 Tahun', desc: 'Gigi susu & kebiasaan', color: 'bg-orange-50 border-orange-200', badge: 'bg-orange-100 text-orange-700', articles: ['kunjungan-pertama-dokter', 'gigi-anak'] },
-  { emoji: '🏫', label: '6–12 Tahun', desc: 'Masa transisi gigi', color: 'bg-amber-50 border-amber-200', badge: 'bg-amber-100 text-amber-700', articles: ['gigi-anak-sekolah', 'tumbuh-gigi-anak'] },
-  { emoji: '🤰', label: 'Ibu Hamil', desc: 'Gigi & kesehatan janin', color: 'bg-purple-50 border-purple-200', badge: 'bg-purple-100 text-purple-700', articles: ['ibu-hamil-gigi'] },
-];
+const parentArticles = materials.filter(({ id }) =>
+  ['tumbuh-gigi-anak', 'teknik-sikat-gigi', 'nutrisi-gigi', 'periksa-dokter-gigi'].includes(id),
+);
 
 export function ParentHub() {
   return (
@@ -69,21 +64,6 @@ export function ParentHub() {
           </p>
         </div>
 
-        {/* Age Group Navigation */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-          {ageGroups.map((group) => (
-            <Link
-              key={group.label}
-              to={`/materi/${group.articles[0]}`}
-              className={`${group.color} border-2 rounded-2xl p-4 text-center hover:shadow-md transition-all hover:-translate-y-0.5 group`}
-            >
-              <div className="text-3xl mb-2">{group.emoji}</div>
-              <div className={`text-xs font-bold px-2 py-0.5 rounded-full inline-block mb-2 ${group.badge}`}>{group.label}</div>
-              <p className="text-gray-600 text-xs">{group.desc}</p>
-            </Link>
-          ))}
-        </div>
-
         {/* Parent Articles */}
         <div className="mb-12">
           <div className="flex items-center justify-between mb-6">
@@ -91,7 +71,7 @@ export function ParentHub() {
               📚 Materi untuk Orang Tua
               <span className="ml-2 text-sm text-gray-400 font-normal">Berdasarkan jurnal WHO, AAPD & Kemenkes RI</span>
             </h3>
-            <Link to="/#materi" className="text-teal-600 text-sm hover:text-teal-700 flex items-center gap-1">
+            <Link to="/materi" className="text-teal-600 text-sm hover:text-teal-700 flex items-center gap-1">
               Lihat Semua <ArrowRight size={14} />
             </Link>
           </div>
@@ -105,30 +85,18 @@ export function ParentHub() {
                 <div className="h-36 overflow-hidden relative">
                   <img
                     src={article.image}
-                    alt={article.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    alt=""
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                   <div className="absolute bottom-2 left-3">
                     <span className="bg-orange-500 text-white text-xs px-2 py-0.5 rounded-full">{article.category}</span>
                   </div>
-                  {article.forParents && (
-                    <div className="absolute top-2 right-2 bg-white/90 text-orange-600 text-xs px-2 py-0.5 rounded-full font-medium">
-                      👨‍👩‍👧 Orang Tua
-                    </div>
-                  )}
                 </div>
                 <div className="p-4">
                   <h4 className="text-gray-800 text-sm leading-snug mb-2 line-clamp-2 group-hover:text-teal-700 transition-colors" style={{ fontWeight: 600 }}>
                     {article.title}
                   </h4>
-                  <div className="flex items-center gap-2 text-xs text-gray-400">
-                    <Star size={11} fill="currentColor" className="text-amber-400" />
-                    <span>{article.rating}</span>
-                    <span>·</span>
-                    <BookOpen size={11} />
-                    <span>{article.readTime}</span>
-                  </div>
                 </div>
               </Link>
             ))}

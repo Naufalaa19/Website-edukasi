@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { Trophy, Star, RefreshCw, ChevronRight, Play, ArrowLeft } from 'lucide-react';

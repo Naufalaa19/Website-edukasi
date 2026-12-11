@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#fff7ed"/>
+  <defs>
+    <path id="tooth" d="M0-57c-56-27-94 3-76 63 8 27 14 40 22 74 7 32 21 35 27 7 8-37 20-50 27-50s19 13 27 50c6 28 20 25 27-7 8-34 14-47 22-74C94-54 56-84 0-57Z"/>
+  </defs>
+  <g transform="translate(170 159)">
+    <use href="#tooth" fill="white" stroke="#a26950" stroke-width="4"/>
+    <path d="M-21-31c8-12 28-14 40-6 18 11 17 39-3 46C-9 17-36-10-21-31Z" fill="#72402d"/>
+    <path d="M-11-24c10-8 24 2 23 13-1 12-15 11-23 3-5-6-5-12 0-16Z" fill="#3b231a"/>
+  </g>
+  <g transform="translate(470 159)">
+    <use href="#tooth" fill="white" stroke="#a26950" stroke-width="4"/>
+    <path d="M-21-31c8-12 28-14 40-6 18 11 17 39-3 46C-9 17-36-10-21-31Z" fill="#a7f3d0" stroke="#0f766e" stroke-width="3"/>
+  </g>
+  <path d="M292 160h56m-14-13 14 13-14 13" fill="none" stroke="#9a3412" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="system-ui,sans-serif" fill="#7c2d12" text-anchor="middle">
+    <text x="320" y="47" font-weight="700" font-size="22">Penambalan gigi berlubang</text>
+    <text x="170" y="296" font-size="18">Lubang karies</text>
+    <text x="470" y="296" font-size="18">Setelah ditambal</text>
+  </g>
+</svg>

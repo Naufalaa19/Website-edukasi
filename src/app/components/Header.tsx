@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X, Gamepad2, HelpCircle, MessageSquare, Timer, ClipboardList, LogOut } from 'lucide-react';
+import { Menu, X, BookOpen, Gamepad2, HelpCircle, MessageSquare, Timer, ClipboardList, LogOut } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { Link, useLocation } from 'react-router';
 
@@ -13,7 +13,7 @@ export function Header() {
   const navLinks = [
     { label: 'Beranda', href: homeHref('#beranda'), isRoute: false },
     { label: 'Tentang', href: homeHref('#tentang'), isRoute: false },
-    { label: 'Materi', href: homeHref('#materi'), isRoute: false },
+    { label: 'Materi', href: '/materi', isRoute: true, icon: BookOpen },
     { label: 'Tips', href: homeHref('#tips'), isRoute: false },
     { label: 'Games', href: '/games', isRoute: true, icon: Gamepad2 },
     { label: 'Timer', href: '/tools/timer', isRoute: true, icon: Timer },
@@ -22,7 +22,7 @@ export function Header() {
     { label: 'Komentar', href: '/komentar', isRoute: true, icon: MessageSquare },
   ];
 
-  const isActive = (href: string) => location.pathname === href;
+  const isActive = (href: string) => location.pathname === href || (href === '/materi' && location.pathname.startsWith('/materi/'));
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-md">

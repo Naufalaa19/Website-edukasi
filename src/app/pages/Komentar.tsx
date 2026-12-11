@@ -3,6 +3,7 @@ import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { Heart, Plus, Send, X, MessageCircle, Trash2, RefreshCw, Loader2, Wifi, WifiOff } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
+import { useAuth } from '../lib/auth';
 const LIKED_KEY = 'karanggigi_liked_comments';
 const LIKES_STORAGE_KEY = 'karanggigi_comment_likes';
 
@@ -89,6 +90,7 @@ const toComment = (r: any): Comment => ({
 });
 
 export default function Komentar() {
+  const { isAdmin } = useAuth();
   const [comments, setComments] = useState<Comment[]>([]);
   const [loading, setLoading] = useState(true);
   const [online, setOnline] = useState(true);
@@ -199,16 +201,13 @@ export default function Komentar() {
   };
 
   const handleDelete = async (comment: Comment) => {
-    if (!window.confirm(`Hapus komentar dari "${comment.name}"?`)) return;
-    const pw = window.prompt('Masukkan password admin untuk menghapus komentar:');
-    if (!pw) return;
+    if (!isAdmin || !window.confirm(`Hapus komentar dari "${comment.name}"?`)) return;
     try {
-      const { error } = await supabase.rpc('delete_comment', { p_id: comment.id, p_password: pw });
+      const { error } = await supabase.rpc('delete_comment', { p_id: comment.id });
       if (error) throw error;
       setComments(prev => prev.filter(c => c.id !== comment.id));
     } catch {
-      window.alert('Gagal menghapus: password admin salah.');
-      // Re-fetch to restore if delete failed
+      window.alert('Komentar tidak dapat dihapus. Periksa akses admin dan koneksi.');
       fetchComments();
     }
   };
@@ -429,13 +428,13 @@ export default function Komentar() {
                         <p className="text-gray-400 text-xs">{formatTime(comment.createdAt)}</p>
                       </div>
                     </div>
-                    <button
+                    {isAdmin && <button
                       onClick={() => handleDelete(comment)}
                       className="text-gray-300 hover:text-red-400 transition-colors p-1"
                       title="Hapus komentar"
                     >
                       <Trash2 size={13} />
-                    </button>
+                    </button>}
                   </div>
 
                   {/* Category badge */}

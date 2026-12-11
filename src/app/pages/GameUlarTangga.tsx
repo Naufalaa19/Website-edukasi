@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, type ReactElement } from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { ArrowLeft, RotateCcw, Dice6 } from 'lucide-react';
@@ -207,7 +207,7 @@ export default function GameUlarTangga() {
 
   // ── Board rendering ────────────────────────────────────────
   const renderBoard = () => {
-    const cells: JSX.Element[] = [];
+    const cells: ReactElement[] = [];
     for (let row = 0; row < 10; row++) {
       for (let col = 0; col < 10; col++) {
         const sq = posToSquare(row, col);
@@ -392,21 +392,12 @@ export default function GameUlarTangga() {
                   <p className={`text-sm leading-relaxed mb-4 ${message.type === 'snake' ? 'text-red-700' : message.type === 'ladder' ? 'text-green-700' : 'text-yellow-700'}`}>
                     💡 {message.fact}
                   </p>
-                  {phase !== 'win' ? (
-                    <button
-                      onClick={() => nextTurn(positions)}
-                      className={`w-full py-2.5 rounded-xl text-white font-medium transition-colors ${message.type === 'snake' ? 'bg-red-600 hover:bg-red-700' : 'bg-green-600 hover:bg-green-700'}`}
-                    >
-                      Lanjutkan →
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => setPhase('setup')}
-                      className="w-full bg-yellow-500 hover:bg-yellow-600 text-white py-2.5 rounded-xl font-medium flex items-center justify-center gap-2"
-                    >
-                      <RotateCcw size={15} /> Main Lagi
-                    </button>
-                  )}
+                  <button
+                    onClick={() => nextTurn(positions)}
+                    className={`w-full py-2.5 rounded-xl text-white font-medium transition-colors ${message.type === 'snake' ? 'bg-red-600 hover:bg-red-700' : 'bg-green-600 hover:bg-green-700'}`}
+                  >
+                    Lanjutkan →
+                  </button>
                 </div>
               )}
 
@@ -480,14 +471,12 @@ export default function GameUlarTangga() {
               )}
 
               {/* Reset button */}
-              {phase !== 'setup' && (
-                <button
-                  onClick={() => setPhase('setup')}
-                  className="w-full flex items-center justify-center gap-2 text-sm text-gray-500 border border-gray-200 rounded-xl py-2 hover:bg-gray-50 transition-colors"
-                >
-                  <RotateCcw size={14} /> Mulai Ulang
-                </button>
-              )}
+              <button
+                onClick={() => setPhase('setup')}
+                className="w-full flex items-center justify-center gap-2 text-sm text-gray-500 border border-gray-200 rounded-xl py-2 hover:bg-gray-50 transition-colors"
+              >
+                <RotateCcw size={14} /> Mulai Ulang
+              </button>
 
               {/* Info */}
               <div className="bg-teal-50 rounded-xl p-4 text-xs text-teal-700 space-y-1.5">

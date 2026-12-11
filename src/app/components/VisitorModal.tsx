@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { X, User, Building2, MapPin, Mail, Heart, Send } from 'lucide-react';
-import { projectId, publicAnonKey } from '/utils/supabase/info';
+import { projectId, publicAnonKey } from '../../../utils/supabase/info';
 
 const API_BASE = `https://${projectId}.supabase.co/functions/v1/make-server-be29dd90`;
 const STORAGE_KEY = 'karanggigi_visitor_registered';

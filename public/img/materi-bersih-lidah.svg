@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#fff1f2"/>
+  <path d="M172 125c37-49 91-57 148-39 57-18 111-10 148 39-23 70-83 109-148 109s-125-39-148-109Z" fill="#fecdd3" stroke="#a84566" stroke-width="4"/>
+  <path d="M186 133c40-30 86-28 134-25 48-3 94-5 134 25-36 53-83 75-134 75s-98-22-134-75Z" fill="#7f283f"/>
+  <path d="M247 169c18-31 48-36 73-28 25-8 55-3 73 28v62c0 42-31 69-73 69s-73-27-73-69Z" fill="#f488a0" stroke="#a84566" stroke-width="4"/>
+  <path d="M320 153v110" stroke="#c45674" stroke-width="3" opacity=".6"/>
+  <path d="M266 191c24-19 81-19 108 0l49 49m-157-49 48 49h109" fill="none" stroke="#0f766e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M452 166v94m-12-13 12 13 12-13" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="system-ui,sans-serif" fill="#881337" text-anchor="middle">
+    <text x="320" y="47" font-size="22" font-weight="700">Membersihkan permukaan lidah</text>
+    <text x="320" y="337" font-size="16">Tarik alat perlahan ke arah ujung lidah</text>
+  </g>
+</svg>

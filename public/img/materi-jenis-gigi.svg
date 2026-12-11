@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#f0fdfa"/>
+  <g fill="#fff" stroke="#37665f" stroke-width="4" stroke-linejoin="round">
+    <path d="M54 115q36-12 72 0v50q-1 21-18 31l-11 76q-7 18-14 0l-11-76q-17-10-18-31Z"/>
+    <path d="M214 106q17 0 37 40v19q-1 21-19 32l-10 76q-8 24-16 0l-10-76q-18-11-19-32v-19q20-40 37-40Z"/>
+    <path d="M306 131q16-30 37-11 24-20 41 11l4 35q-2 21-24 34l-9 67q-8 24-16 0l-11-67q-21-13-24-34Z"/>
+    <path d="M431 134q14-31 33-19 19-16 37 0 20-12 34 19l2 31q-2 20-19 31l-7 76q-7 16-14 0l-13-59-14 59q-7 16-14 0l-8-76q-16-11-19-31Z"/>
+  </g>
+  <path d="M56 174q34 14 68 0m55 1q34 14 70 0m56 0q41 14 82 0m44 0q52 15 104 0" fill="none" stroke="#99d9cf" stroke-width="4"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#134e4a">
+    <text x="320" y="52" font-size="22" font-weight="700">Empat kelompok gigi</text>
+    <g font-size="16">
+      <text x="90" y="322">Gigi seri</text><text x="214" y="322">Gigi taring</text>
+      <text x="346" y="322">Geraham kecil</text><text x="483" y="322">Geraham besar</text>
+    </g>
+  </g>
+</svg>

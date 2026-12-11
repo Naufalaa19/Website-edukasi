@@ -62,37 +62,7 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
 
--- Laporan untuk peneliti (dilindungi password admin).
--- GANTI 'karanggigi2025' jika ingin password lain.
-create or replace function public.admin_report(p_password text) returns json
-language plpgsql security definer set search_path = public as $$
-begin
-  if p_password is distinct from 'karanggigi2025' then
-    raise exception 'Password admin salah.';
-  end if;
-  return json_build_object(
-    'rows', coalesce((
-      select json_agg(x order by x."lastLogin" desc nulls last) from (
-        select p.id, p.name, p.email, p.institution, p.city, p.provider,
-          p.created_at as "registeredAt",
-          (select count(*) from login_events l where l.user_id = p.id) as "loginCount",
-          (select max(at) from login_events l where l.user_id = p.id) as "lastLogin",
-          (select json_build_object('score', r.score, 'total', r.total, 'at', r.at) from results r
-             where r.user_id = p.id and r.type = 'pretest' order by r.at asc limit 1) as pretest,
-          (select json_build_object('score', r.score, 'total', r.total, 'at', r.at) from results r
-             where r.user_id = p.id and r.type = 'posttest' order by r.at desc limit 1) as posttest,
-          (select count(*) from results r where r.user_id = p.id and r.type = 'posttest') as "posttestAttempts"
-        from profiles p
-      ) x), '[]'::json),
-    'loginLog', coalesce((
-      select json_agg(y) from (
-        select name, email, at, provider, is_register as "isRegister"
-        from login_events order by at desc limit 300
-      ) y), '[]'::json)
-  );
-end $$;
-
-grant execute on function public.admin_report(text) to anon, authenticated;
+-- Laporan dan moderasi berbasis peran: lanjutkan dengan admin-monitoring.sql.
 
 -- ─── KOMENTAR (terlihat oleh semua pengunjung) ──────────────────────────────
 create table if not exists public.comments (
@@ -133,11 +103,4 @@ begin
   return r;
 end $$;
 
-create or replace function public.delete_comment(p_id uuid, p_password text) returns void
-language plpgsql security definer set search_path = public as $$
-begin
-  if p_password is distinct from 'karanggigi2025' then raise exception 'Password admin salah.'; end if;
-  delete from comments where id = p_id;
-end $$;
-
-grant execute on function public.like_comment(uuid,int), public.reply_comment(uuid,text,text), public.delete_comment(uuid,text) to anon, authenticated;
+grant execute on function public.like_comment(uuid,int), public.reply_comment(uuid,text,text) to anon, authenticated;

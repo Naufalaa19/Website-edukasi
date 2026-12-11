@@ -1,7 +1,7 @@
 import { createBrowserRouter } from 'react-router';
 import { RootLayout } from './components/RootLayout';
 import Home from './pages/Home';
-import ArticleDetail from './pages/ArticleDetail';
+import { MaterialDetail, MaterialLibrary } from './pages/MaterialLibrary';
 import Games from './pages/Games';
 import GameTTS from './pages/GameTTS';
 import GameUlarTangga from './pages/GameUlarTangga';
@@ -19,7 +19,8 @@ export const router = createBrowserRouter([
     Component: RootLayout,
     children: [
       { path: '/', Component: Home },
-      { path: '/materi/:id', Component: ArticleDetail },
+      { path: '/materi', Component: MaterialLibrary },
+      { path: '/materi/:id', Component: MaterialDetail },
       { path: '/games', Component: Games },
       { path: '/games/tts', Component: GameTTS },
       { path: '/games/ular-tangga', Component: GameUlarTangga },

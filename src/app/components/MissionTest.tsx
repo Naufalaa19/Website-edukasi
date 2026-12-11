@@ -34,7 +34,7 @@ const cfg = {
   },
 };
 
-export function MissionTest({ mode }: { mode: Mode }) {
+export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo?: string }) {
   const { user, results, saveResult, hasPretest } = useAuth();
   const [phase, setPhase] = useState<'intro' | 'play' | 'stage' | 'saving' | 'done'>('intro');
   const [idx, setIdx] = useState(0);
@@ -219,7 +219,7 @@ export function MissionTest({ mode }: { mode: Mode }) {
               {mode === 'pretest' ? ' Sekarang pelajari materi, lalu kerjakan Posttest di menu "Posttest".' : ''}
             </p>
 
-            <Link to="/" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-display text-lg shadow-lg shadow-teal-600/25 transition">
+            <Link to={continueTo} className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-display text-lg shadow-lg shadow-teal-600/25 transition">
               <Home size={18} /> {mode === 'pretest' ? 'Mulai Belajar' : 'Ke Beranda'}
             </Link>
           </motion.div>

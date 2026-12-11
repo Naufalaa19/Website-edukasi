@@ -1,18 +1,22 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase, isConfigured } from './supabaseClient';
+import { rememberGoogleReturnPath } from './loginReturn';
 
 export interface AuthUser { id: string; name: string; email: string; institution?: string; city?: string }
 export interface ResultRow { type: 'pretest' | 'posttest'; score: number; total: number; at: string }
 
 interface Ctx {
   user: AuthUser | null;
+  isAdmin: boolean;
   results: ResultRow[];
   ready: boolean;
   hasPretest: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (f: { name: string; email: string; password: string; institution?: string; city?: string }) => Promise<{ needsConfirm: boolean }>;
   loginGoogle: () => Promise<void>;
+  canPreview: boolean;
+  loginPreview: () => void;
   logout: () => Promise<void>;
   saveResult: (type: 'pretest' | 'posttest', score: number, answers: unknown) => Promise<{ synced: boolean }>;
 }
@@ -45,12 +49,19 @@ const friendly = (msg: string) => {
   return msg;
 };
 
+const PREVIEW_KEY = 'kge_preview_user';
+const PREVIEW_ID = 'preview-tamu';
+const inFrame = () => { try { return window.top !== window; } catch { return true; } };
+const previewUser = (): AuthUser => ({ id: PREVIEW_ID, name: 'Tamu Pratinjau', email: 'pratinjau@lokal' });
+const isPreviewActive = () => inFrame() && sessionStorage.getItem(PREVIEW_KEY) === '1';
+
 const PENDING_KEY = 'kge_pending_results';
 const readPending = (): any[] => { try { return JSON.parse(localStorage.getItem(PENDING_KEY) || '[]'); } catch { return []; } };
 const writePending = (x: any[]) => localStorage.setItem(PENDING_KEY, JSON.stringify(x));
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
+  const [adminId, setAdminId] = useState<string | null>(null);
   const [results, setResults] = useState<ResultRow[]>([]);
   const [ready, setReady] = useState(false);
   const logged = useRef<string | null>(null);
@@ -60,12 +71,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setResults((data as ResultRow[]) || []);
   }, []);
 
-  const recordLogin = useCallback(async (u: AuthUser, provider: string, isRegister: boolean) => {
+  const recordLogin = useCallback(async (u: AuthUser, provider: string, isRegister: boolean, signInAt?: string) => {
+    if (!signInAt) return;
     const key = `kge_logged_${u.id}`;
-    if (logged.current === u.id || sessionStorage.getItem(key)) return;
-    logged.current = u.id;
-    sessionStorage.setItem(key, '1');
-    await supabase.from('login_events').insert({ user_id: u.id, name: u.name, email: u.email, provider, is_register: isRegister });
+    const eventKey = `${u.id}:${signInAt}`;
+    if (logged.current === eventKey || sessionStorage.getItem(key) === signInAt) return;
+    logged.current = eventKey;
+    sessionStorage.setItem(key, signInAt);
+    const { error } = await supabase.from('login_events').insert({ user_id: u.id, name: u.name, email: u.email, provider, is_register: isRegister, at: signInAt });
+    if (error) {
+      if (logged.current === eventKey) logged.current = null;
+      if (sessionStorage.getItem(key) === signInAt) sessionStorage.removeItem(key);
+    }
   }, []);
 
   // Kirim ulang nilai yang sempat gagal tersimpan (mis. koneksi putus / tabel belum siap)
@@ -84,31 +101,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [loadResults]);
 
   useEffect(() => {
-    if (!user) return;
+    if (!user || user.id === PREVIEW_ID) return;
     flushPending(user.id);
     const t = setInterval(() => flushPending(user.id), 20000);
     return () => clearInterval(t);
   }, [user, flushPending]);
 
   useEffect(() => {
+    if (isPreviewActive()) { setUser(previewUser()); setReady(true); }
     if (!isConfigured) { setReady(true); return; }
     let alive = true;
+    let revision = 0;
     const apply = async (s: Session | null, event?: string) => {
       const u = toUser(s);
-      if (!alive) return;
-      setUser(u);
-      if (u) {
-        const provider = (s?.user.app_metadata as any)?.provider || 'email';
-        const fresh = Date.now() - new Date(s!.user.created_at).getTime() < 60_000;
-        await Promise.all([loadResults(u.id), event === 'SIGNED_IN' || event === 'INITIAL_SESSION' ? recordLogin(u, provider, fresh) : Promise.resolve()]);
-      } else {
-        setResults([]);
+      if (!alive || (!u && isPreviewActive())) return;
+      const current = ++revision;
+      try {
+        if (u && s) {
+          const provider = s.user.app_metadata.provider || 'email';
+          const fresh = !!s.user.last_sign_in_at && Math.abs(Date.parse(s.user.last_sign_in_at) - Date.parse(s.user.created_at)) < 60_000;
+          if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') void recordLogin(u, provider, fresh, s.user.last_sign_in_at).catch(() => {});
+          const [{ data: admin }] = await Promise.all([supabase.rpc('is_site_admin'), loadResults(u.id)]);
+          if (alive && current === revision) setAdminId(admin === true ? u.id : null);
+        } else {
+          setAdminId(null);
+          setResults([]);
+        }
+      } finally {
+        if (alive && current === revision) {
+          setUser(u);
+          setReady(true);
+        }
       }
-      if (alive) setReady(true);
     };
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       // jangan await supabase di dalam callback langsung (hindari deadlock)
-      setTimeout(() => apply(s, event), 0);
+      setTimeout(() => { void apply(s, event).catch(() => {}); }, 0);
     });
     return () => { alive = false; sub.subscription.unsubscribe(); };
   }, [loadResults, recordLogin]);
@@ -118,7 +146,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const value: Ctx = {
-    user, results, ready,
+    user, results, ready, isAdmin: !!user && adminId === user.id,
     hasPretest: results.some((r) => r.type === 'pretest') || (!!user && localStorage.getItem(`kge_pre_${user.id}`) === '1'),
     login: async (email, password) => {
       guard();
@@ -130,18 +158,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const { data, error } = await supabase.auth.signUp({
         email: f.email.trim().toLowerCase(),
         password: f.password,
-        options: { data: { name: f.name.trim(), institution: f.institution || '', city: f.city || '' } },
+        options: {
+          emailRedirectTo: window.location.origin + '/login',
+          data: { name: f.name.trim(), institution: f.institution || '', city: f.city || '' },
+        },
       });
       if (error) throw new Error(friendly(error.message));
       // email sudah terdaftar (Supabase mengembalikan user tanpa identities)
       if (data.user && data.user.identities && data.user.identities.length === 0) throw new Error('Email sudah terdaftar. Silakan masuk.');
-      if (data.session) return { needsConfirm: false };
-      // Jika konfirmasi email dimatikan, masuk otomatis; jika tidak, minta pengguna cek email
-      const { error: e2 } = await supabase.auth.signInWithPassword({ email: f.email.trim().toLowerCase(), password: f.password });
-      return { needsConfirm: !!e2 };
+      return { needsConfirm: !data.session };
+    },
+    canPreview: inFrame(),
+    loginPreview: () => {
+      if (!inFrame()) return;
+      sessionStorage.setItem(PREVIEW_KEY, '1');
+      setResults([]);
+      setUser(previewUser());
+      setReady(true);
     },
     loginGoogle: async () => {
       guard();
+      if (window.top !== window) throw new Error('Buka situs hosting langsung di browser untuk melanjutkan dengan Google.');
       // Redirect di tab yang sama; setelah Google, Supabase kembali ke domain tempat situs dibuka.
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
@@ -150,7 +187,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (error) throw new Error(friendly(error.message));
     },
     logout: async () => {
+      sessionStorage.removeItem(PREVIEW_KEY);
       await supabase.auth.signOut();
+      rememberGoogleReturnPath(null);
       logged.current = null;
       setUser(null);
       setResults([]);
@@ -159,6 +198,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!user) throw new Error('Silakan masuk terlebih dahulu.');
       const row = { user_id: user.id, name: user.name, email: user.email, type, score, total: 40, answers, at: new Date().toISOString() };
       let synced = true;
+      if (user.id === PREVIEW_ID) {
+        localStorage.setItem(`kge_pre_${user.id}`, '1');
+        setResults((p) => [...p, { type, score, total: 40, at: row.at }]);
+        return { synced: false };
+      }
       try {
         if (!isConfigured) throw new Error('not configured');
         const { error } = await supabase.from('results').insert(row);

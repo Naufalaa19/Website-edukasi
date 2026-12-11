@@ -437,7 +437,7 @@ export default function Quiz() {
                   <RefreshCw size={14} /> Ulangi Quiz
                 </button>
                 <a
-                  href="/#materi"
+                  href="/materi"
                   className="flex-1 bg-teal-50 hover:bg-teal-100 text-teal-700 py-3 rounded-2xl transition-colors flex items-center justify-center gap-2 text-sm"
                 >
                   Baca Materi →
