@@ -1,3 +1,5 @@
+import { materialMedia } from './materialMedia';
+
 // Transkripsi bagian materi dan daftar pustaka dari dokumen Uji Kelayakan Materi.
 export type MaterialBlock =
   | { type: 'paragraph' | 'heading'; text: string }
@@ -195,8 +197,12 @@ export const materialGroups: { title: string; materials: Material[] }[] = [
   ] },
 ];
 
+// Gambar awal tiap materi memakai foto klinis asli (lihat materialMedia.ts).
 export const materials = materialGroups.flatMap(({ title, materials }) =>
-  materials.map((material) => ({ ...material, category: title })),
+  materials.map((material) => {
+    const hero = materialMedia[material.id]?.hero;
+    return { ...material, category: title, image: hero?.src ?? material.image, imageAlt: hero?.alt ?? material.imageAlt };
+  }),
 );
 
 export const materialReferences = [

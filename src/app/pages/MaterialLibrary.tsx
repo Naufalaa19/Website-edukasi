@@ -4,6 +4,7 @@ import { Link, Navigate, useParams } from 'react-router';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { materialGroups, materialReferences, materials, type MaterialBlock } from '../data/validatedMaterials';
+import { materialMedia, type MediaImage } from '../data/materialMedia';
 import { useAuth } from '../lib/auth';
 import { supabase } from '../lib/supabaseClient';
 
@@ -134,13 +135,98 @@ function MaterialContent({ block }: { block: MaterialBlock }) {
   }
 }
 
+function Photo({ image, priority = false }: { image: MediaImage; priority?: boolean }) {
+  return (
+    <figure className="my-6">
+      <div className="overflow-hidden rounded-2xl border border-gray-100 bg-gray-50 shadow-sm">
+        <img src={image.src} alt={image.alt} loading={priority ? 'eager' : 'lazy'} className="mx-auto max-h-[28rem] w-full bg-gray-100 object-contain" />
+      </div>
+      <figcaption className="mt-2 px-2 text-center text-xs leading-relaxed text-gray-500">
+        <span className="italic">{image.caption}</span>
+        <span className="block text-[11px] text-gray-400">
+          Foto: {image.by ? `${image.by} · ` : ''}<a href={image.url} target="_blank" rel="noreferrer noopener" className="underline hover:text-teal-600">Wikimedia Commons</a> · {image.license}
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+function PhotoGroup({ images }: { images: MediaImage[] }) {
+  if (images.length === 1) return <Photo image={images[0]} />;
+  return (
+    <div className="my-6 grid items-start gap-4 sm:grid-cols-2">
+      {images.map((image) => (
+        <figure key={image.src}>
+          <div className="overflow-hidden rounded-2xl border border-gray-100 bg-gray-50 shadow-sm">
+            <img src={image.src} alt={image.alt} loading="lazy" className="mx-auto max-h-72 w-full bg-gray-100 object-contain" />
+          </div>
+          <figcaption className="mt-2 px-1 text-xs leading-relaxed text-gray-500">
+            <span className="italic">{image.caption}</span>
+            <span className="block text-[11px] text-gray-400">
+              Foto: {image.by ? `${image.by} · ` : ''}<a href={image.url} target="_blank" rel="noreferrer noopener" className="underline hover:text-teal-600">Wikimedia Commons</a> · {image.license}
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+function VideoCard({ video }: { video: { id: string; title: string; channel: string } }) {
+  return (
+    <div className="my-8 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-md">
+      <div className="relative aspect-video bg-gray-900">
+        <iframe
+          className="absolute inset-0 h-full w-full"
+          src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0`}
+          title={video.title}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+        />
+      </div>
+      <div className="bg-gray-50 p-4">
+        <p className="mb-1 text-sm font-semibold text-gray-800">{video.title}</p>
+        <p className="text-sm text-gray-500">
+          Video edukasi · {video.channel} ·{' '}
+          <a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer noopener" className="text-teal-600 underline hover:text-teal-700">Tonton di YouTube</a>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// Sisipkan foto tambahan setelah paragraf materi; sisanya dikelompokkan setelah paragraf terakhir.
+function ArticleBody({ material }: { material: Item }) {
+  const media = materialMedia[material.id];
+  const extras = media?.extras ?? [];
+  const slots = material.content.flatMap((block, i) => (block.type === 'paragraph' ? [i] : []));
+  const after = new Map<number, MediaImage[]>();
+  extras.forEach((image, n) => {
+    const at = slots.length ? slots[Math.floor((n * slots.length) / extras.length)] : material.content.length - 1;
+    after.set(at, [...(after.get(at) ?? []), image]);
+  });
+  return (
+    <div>
+      {material.content.map((block, i) => (
+        <div key={`${material.id}-${i}`}>
+          <MaterialContent block={block} />
+          {after.has(i) && <PhotoGroup images={after.get(i)!} />}
+        </div>
+      ))}
+      {media && <VideoCard video={media.video} />}
+    </div>
+  );
+}
+
 export function MaterialLibrary() {
   return <div className="min-h-screen bg-white"><Header /><main className="pt-16"><MaterialCatalog /></main><Footer /></div>;
 }
 
 function ReadingConfirmation({ id }: { id: string }) {
   const { user, isAdmin } = useAuth();
-  const uid = user?.id;
+  const uid = user?.id === 'preview-tamu' ? undefined : user?.id; // tamu pratinjau tidak punya akun
   const [status, setStatus] = useState<'checking' | 'unread' | 'saving' | 'read' | 'error'>('checking');
 
   useEffect(() => {
@@ -249,16 +335,9 @@ export function MaterialDetail() {
               <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" /> Kembali ke Daftar Materi
             </Link>
 
-            <figure className="mb-8">
-              <div className="overflow-hidden rounded-2xl border border-gray-100 bg-teal-50 shadow-sm">
-                <img src={material.image} alt={material.imageAlt} className="aspect-video w-full object-cover" />
-              </div>
-              <figcaption className="mt-2 px-4 text-center text-xs italic text-gray-400">{material.imageAlt}</figcaption>
-            </figure>
+            {materialMedia[material.id] && <Photo image={materialMedia[material.id].hero} priority />}
 
-            <div>
-              {material.content.map((block, i) => <MaterialContent key={`${material.id}-${i}`} block={block} />)}
-            </div>
+            <ArticleBody material={material} />
 
             <ReadingConfirmation key={material.id} id={material.id} />
 
