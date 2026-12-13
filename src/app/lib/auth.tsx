@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { supabase, isConfigured } from './supabaseClient';
 import { rememberGoogleReturnPath } from './loginReturn';
 
-export interface AuthUser { id: string; name: string; email: string; institution?: string; city?: string }
+export interface AuthUser { pretestDone?: boolean; id: string; name: string; email: string; institution?: string; city?: string }
 export interface ResultRow { type: 'pretest' | 'posttest'; score: number; total: number; at: string }
 
 interface Ctx {
@@ -33,6 +33,7 @@ const toUser = (s: Session | null): AuthUser | null => {
     name: m.name || m.full_name || (u.email || '').split('@')[0],
     institution: m.institution,
     city: m.city,
+    pretestDone: m.pretest_done === true,
   };
 };
 
@@ -147,7 +148,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const value: Ctx = {
     user, results, ready, isAdmin: !!user && adminId === user.id,
-    hasPretest: results.some((r) => r.type === 'pretest') || (!!user && localStorage.getItem(`kge_pre_${user.id}`) === '1'),
+    hasPretest: results.some((r) => r.type === 'pretest') || !!user?.pretestDone || (!!user && localStorage.getItem(`kge_pre_${user.id}`) === '1'),
     login: async (email, password) => {
       guard();
       const { error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
@@ -213,7 +214,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         writePending([...readPending(), row]);
         console.warn('Nilai disimpan sementara di perangkat:', e);
       }
-      if (type === 'pretest') localStorage.setItem(`kge_pre_${user.id}`, '1');
+      if (type === 'pretest') {
+        localStorage.setItem(`kge_pre_${user.id}`, '1');
+        // tandai di akun agar tidak diminta lagi saat login ulang / di perangkat lain
+        void supabase.auth.updateUser({ data: { pretest_done: true } }).then(() => setUser((u) => (u ? { ...u, pretestDone: true } : u)));
+      }
       setResults((p) => [...p, { type, score, total: 40, at: row.at }]);
       return { synced };
     },
