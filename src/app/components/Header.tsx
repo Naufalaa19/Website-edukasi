@@ -36,19 +36,19 @@ export function Header() {
               </svg>
             </div>
             <div>
-              <span className="text-teal-700 font-bold text-lg leading-tight">Kesehatan Gigi</span>
-              <span className="text-gray-500 text-xs block -mt-0.5">& Mulut</span>
+              <span className="text-teal-700 font-bold text-lg leading-tight block">EduKesgi</span>
+              <span className="text-gray-500 text-xs block -mt-0.5 whitespace-nowrap">Kesehatan Gigi & Mulut</span>
             </div>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-0.5">
+          <nav className="hidden xl:flex items-center gap-0.5">
             {navLinks.map((link) =>
               link.isRoute ? (
                 <Link
                   key={link.label}
                   to={link.href}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-md text-sm transition-colors ${
+                  className={`flex items-center gap-1.5 whitespace-nowrap px-2.5 py-2 rounded-md text-sm transition-colors ${
                     isActive(link.href)
                       ? 'bg-teal-50 text-teal-700 font-medium'
                       : 'text-gray-600 hover:text-teal-600 hover:bg-teal-50'
@@ -61,7 +61,7 @@ export function Header() {
                 <Link
                   key={link.label}
                   to={link.href}
-                  className="text-gray-600 hover:text-teal-600 px-3 py-2 rounded-md text-sm transition-colors hover:bg-teal-50"
+                  className="text-gray-600 hover:text-teal-600 whitespace-nowrap px-2.5 py-2 rounded-md text-sm transition-colors hover:bg-teal-50"
                 >
                   {link.label}
                 </Link>
@@ -70,17 +70,17 @@ export function Header() {
           </nav>
 
           {/* CTA Button */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden xl:flex items-center gap-3">
             {user && (
               <div className="flex items-center gap-2 bg-teal-50 border border-teal-100 rounded-full pl-1.5 pr-1 py-1">
                 <span className="w-7 h-7 rounded-full bg-teal-600 text-white text-xs font-bold flex items-center justify-center">{user.name.charAt(0).toUpperCase()}</span>
-                <span className="text-xs font-semibold text-teal-800 max-w-[7rem] truncate">{user.name}</span>
+                <span className="hidden 2xl:inline text-xs font-semibold text-teal-800 max-w-[7rem] truncate">{user.name}</span>
                 <button onClick={logout} title="Keluar" aria-label="Keluar" className="w-7 h-7 rounded-full text-teal-700 hover:bg-white flex items-center justify-center"><LogOut size={14} /></button>
               </div>
             )}
             <Link
               to={homeHref('#kontak')}
-              className="bg-teal-600 text-white px-5 py-2 rounded-full text-sm hover:bg-teal-700 transition-colors"
+              className="shrink-0 whitespace-nowrap bg-teal-600 text-white px-5 py-2 rounded-full text-sm hover:bg-teal-700 transition-colors"
             >
               Konsultasi Gratis
             </Link>
@@ -89,7 +89,7 @@ export function Header() {
           {/* Mobile menu button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="lg:hidden p-2 rounded-md text-gray-600 hover:text-teal-600"
+            className="xl:hidden p-2 rounded-md text-gray-600 hover:text-teal-600"
           >
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -98,7 +98,7 @@ export function Header() {
 
       {/* Mobile menu */}
       {isMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-gray-100 shadow-lg">
+        <div className="xl:hidden bg-white border-t border-gray-100 shadow-lg">
           <div className="px-4 py-3 space-y-1">
             {navLinks.map((link) =>
               link.isRoute ? (

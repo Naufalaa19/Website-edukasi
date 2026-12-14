@@ -25,8 +25,8 @@ export function Footer() {
                 </svg>
               </div>
               <div>
-                <span className="text-white font-bold text-lg leading-tight block">Kesehatan Gigi</span>
-                <span className="text-gray-400 text-xs">& Mulut</span>
+                <span className="text-white font-bold text-lg leading-tight block">EduKesgi</span>
+                <span className="text-gray-400 text-xs">Kesehatan Gigi & Mulut</span>
               </div>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-5">
@@ -101,7 +101,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-gray-800 pt-8 flex flex-col sm:flex-row justify-between items-center gap-3">
           <p className="text-gray-500 text-sm text-center">
-            © 2025 KarangGigiEdu. Semua hak dilindungi.
+            © 2025 EduKesgi. Semua hak dilindungi.
           </p>
           <p className="text-gray-600 text-xs text-center">
             Informasi di website ini bersifat edukatif dan bukan pengganti konsultasi dokter gigi.

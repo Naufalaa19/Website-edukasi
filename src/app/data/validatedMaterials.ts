@@ -70,7 +70,7 @@ export const materialGroups: { title: string; materials: Material[] }[] = [
       image: "/img/sensitif.png",
       imageAlt: "Gambar pendukung materi tentang gigi sensitif",
       content: [
-        {"type": "paragraph", "text": "Gigi sensitif (dentin hypersensitivity) adalah kondisi gigi terasa ngilu saat terkena rangsangan panas, dingin, manis, atau asam, dan dialami oleh sekitar 1 dari 8 orang dewasa (West dkk., 2015). Kondisi ini terjadi ketika lapisan dentin terbuka sehingga rangsangan dari luar mencapai saraf gigi (Canadian Advisory Board on Dentin Hypersensitivity, 2003). Penyebab umumnya adalah erosi email, menyikat gigi terlalu keras, gusi yang menyusut, gigi retak, dan fkatur/karies. Penanganannya Jika disebabkan oleh erosi atau dentin terbuka, dokter gigi dapat menganjurkan pasta gigi khusus gigi sensitif, penggunaan sikat berbulu lembut, teknik menyikat tanpa tekanan berlebihan, dan pengurangan paparan makanan/minuman asam. Jika ngilu disebabkan oleh karies, jaringan karies perlu dirawat dan gigi dapat ditambal sesuai indikasi. Jika disebabkan oleh retak atau patah, dokter gigi perlu menilai kedalaman dan luas kerusakan untuk menentukan perawatan, misalnya restorasi atau perawatan lain. Karena itu, jangan hanya mengandalkan pasta gigi sensitif apabila nyeri menetap, terasa spontan, atau muncul saat menggigit(Rasni & Khoman, 2021)"},
+        {"type": "paragraph", "text": "Gigi sensitif (dentin hypersensitivity) adalah kondisi gigi terasa ngilu saat terkena rangsangan panas, dingin, manis, atau asam, dan dialami oleh sekitar 1 dari 8 orang dewasa (West dkk., 2015). Kondisi ini terjadi ketika lapisan dentin terbuka sehingga rangsangan dari luar mencapai saraf gigi (Canadian Advisory Board on Dentin Hypersensitivity, 2003). Penyebab umumnya adalah erosi email, menyikat gigi terlalu keras, gusi yang menyusut, gigi retak, dan fraktur/karies. Penanganannya, jika disebabkan oleh erosi atau dentin terbuka, dokter gigi dapat menganjurkan pasta gigi khusus gigi sensitif, penggunaan sikat berbulu lembut, teknik menyikat tanpa tekanan berlebihan, dan pengurangan paparan makanan/minuman asam. Jika ngilu disebabkan oleh karies, jaringan karies perlu dirawat dan gigi dapat ditambal sesuai indikasi. Jika disebabkan oleh retak atau patah, dokter gigi perlu menilai kedalaman dan luas kerusakan untuk menentukan perawatan, misalnya restorasi atau perawatan lain. Karena itu, jangan hanya mengandalkan pasta gigi sensitif apabila nyeri menetap, terasa spontan, atau muncul saat menggigit(Rasni & Khoman, 2021)"},
       ],
     },
   ] },
@@ -83,7 +83,7 @@ export const materialGroups: { title: string; materials: Material[] }[] = [
       content: [
         {"type": "paragraph", "text": "Menyikat gigi adalah tindakan kebersihan mulut yang paling mendasar, dan teknik yang tepat sama pentingnya dengan frekuensi menyikat (Kemenkes RI, 2012). Teknik yang salah dapat menyebabkan resesi gusi dan abrasi email, terutama bila menyikat dengan tekanan berlebih (Sangnes & Gjermo, 1976). Teknik fones adalah salah satu teknik menyikat gigi yang umum digunakan yaitu dengan cara:"},
         {"type": "steps", "items": ["Gunakan pasta gigi berfluorida secukupnya: sebesar olesan tipis seperti butir beras untuk anak di bawah 3 tahun dan sebesar biji kacang polong untuk anak usia 3 tahun ke atas. Orang tua perlu mengawasi anak agar pasta gigi tidak ditelan (Kementerian Kesehatan RI, 2012).", "Mulai dari permukaan luar gigi. Rapatkan gigi atas dan bawah secara perlahan. Tempatkan bulu sikat tegak lurus pada permukaan luar gigi (bagian yang menghadap bibir dan pipi), lalu gerakkan sikat membentuk lingkaran-lingkaran besar secara lembut. Gerakan melingkar dilakukan berulang dan berurutan dari satu sisi ke sisi lainnya sehingga gigi atas, gigi bawah, dan tepi gusi ikut tersikat. Jangan menekan sikat terlalu kuat (Sari et al., 2023)", "Untuk permukaan dalam gigi yang menghadap lidah dan langit-langit, buka mulut. Bagian ini lebih sulit dijangkau dengan gerakan melingkar Fones; arahkan kepala sikat ke permukaan dalam dan lakukan gerakan pendek, lembut, serta terkontrol. Pada bagian dalam gigi depan, pegang sikat lebih tegak agar ujung bulu sikat dapat menjangkau permukaannya. Pastikan sisi dalam gigi atas dan bawah dibersihkan ( Kementerian Kesehatan RI, 2012).", "Bersihkan permukaan kunyah gigi geraham dengan gerakan pendek maju-mundur secara perlahan. Gerakan ini merupakan gerakan tambahan karena gerakan melingkar Fones terutama digunakan pada permukaan luar gigi. Bersihkan seluruh permukaan kunyah geraham kanan dan kiri, atas dan bawah (Kementerian Kesehatan RI, 2012).", "Lakukan penyikatan secara sistematis pada semua bagian mulut: permukaan luar, permukaan dalam, dan permukaan kunyah gigi. Sikat gigi selama sekitar 2 menit, dua kali sehari, yaitu pagi setelah sarapan dan malam sebelum tidur. Anak perlu didampingi agar tidak ada bagian gigi yang terlewat (Kementerian Kesehatan RI, 2012)", "Setelah selesai, ludahkan sisa pasta gigi dan hindari berkumur dengan air terlalu banyak agar fluorida yang tersisa tetap bekerja. Bersihkan sikat gigi di bawah air mengalir, tiriskan, dan simpan dalam posisi tegak agar cepat kering (Kementerian Kesehatan RI, 2012)."]},
-        {"type": "paragraph", "text": "Menyikat gigi dilakukan 2 kali sehari selama minimal 2 menit menggunakan sikat berbulu lembut dan pasta gigi berfluoride yang memiliki kadar 1000ppm, serta sikat gigi diganti setiap 3 bulan (van der Weijden & Slot, 2011). Selain itu, sela gigi perlu dibersihkan sekali sehari menggunakan benang gigi (dental floss) atau alat pembersih interdental yang sesuai dengan ukuran ruang antargigi. Untuk anak, orang tua dapat membantu penggunaan benang gigi secara perlahan agar gusi tidak terluka dan Permukaan lidah juga dapat menjadi tempat tertahannya sisa makanan dan lapisan bakteri yang berkontribusi terhadap bau mulut. Bersihkan lidah satu kali sehari menggunakan pembersih lidah (tongue scraper) atau bagian pembersih lidah pada sikat gigi. Julurkan lidah, letakkan alat di bagian belakang lidah sejauh yang masih nyaman, lalu tarik perlahan ke arah ujung lidah. Ulangi beberapa kali dengan tekanan ringan dan bilas alat setelah digunakan. Jangan menggosok terlalu kuat atau memaksakan alat hingga menimbulkan rasa sakit atau refleks muntah  (Labaron et al., 2022)."},
+        {"type": "paragraph", "text": "Menyikat gigi dilakukan 2 kali sehari selama minimal 2 menit menggunakan sikat berbulu lembut dan pasta gigi berfluoride yang memiliki kadar 1000ppm, serta sikat gigi diganti setiap 3 bulan (van der Weijden & Slot, 2011). Selain itu, sela gigi perlu dibersihkan sekali sehari menggunakan benang gigi (dental floss) atau alat pembersih interdental yang sesuai dengan ukuran ruang antargigi. Untuk anak, orang tua dapat membantu penggunaan benang gigi secara perlahan agar gusi tidak terluka dan permukaan lidah juga dapat menjadi tempat tertahannya sisa makanan dan lapisan bakteri yang berkontribusi terhadap bau mulut. Bersihkan lidah satu kali sehari menggunakan pembersih lidah (tongue scraper) atau bagian pembersih lidah pada sikat gigi. Julurkan lidah, letakkan alat di bagian belakang lidah sejauh yang masih nyaman, lalu tarik perlahan ke arah ujung lidah. Ulangi beberapa kali dengan tekanan ringan dan bilas alat setelah digunakan. Jangan menggosok terlalu kuat atau memaksakan alat hingga menimbulkan rasa sakit atau refleks muntah  (Labaron et al., 2022)."},
       ],
     },
     {
@@ -98,7 +98,7 @@ export const materialGroups: { title: string; materials: Material[] }[] = [
     },
     {
       id: "fluorida-topikal",
-      title: "Penggunaan flouride/Topikal Aplikasi Fluor",
+      title: "Penggunaan Fluoride/Topikal Aplikasi Fluor",
       image: "/img/materi-fluorida.svg",
       imageAlt: "Skema pengolesan fluorida pada permukaan email dengan kuas",
       content: [
@@ -117,7 +117,7 @@ export const materialGroups: { title: string; materials: Material[] }[] = [
     },
     {
       id: "periksa-dokter-gigi",
-      title: "Periksa Kedokter Gigi",
+      title: "Periksa ke Dokter Gigi",
       image: "/img/materi-pemeriksaan.svg",
       imageAlt: "Skema pemeriksaan permukaan gigi dengan cermin mulut",
       content: [
@@ -150,7 +150,7 @@ export const materialGroups: { title: string; materials: Material[] }[] = [
       image: "/img/materi-sariawan.svg",
       imageAlt: "Ilustrasi sariawan pada mukosa mulut",
       content: [
-        {"type": "paragraph", "text": "ariawan ringan umumnya membaik sendiri. Perawatan suportif meliputi menjaga kebersihan mulut dengan lembut, memilih makanan lunak, menghindari makanan yang memicu nyeri, dan memastikan anak cukup minum. Obat pereda nyeri atau obat oles hanya digunakan sesuai anjuran tenaga kesehatan, terutama pada anak. Sariawan yang berat, sering kambuh, atau mengganggu makan dan minum perlu diperiksa ( NIDCR, 2026)."},
+        {"type": "paragraph", "text": "Sariawan ringan umumnya membaik sendiri. Perawatan suportif meliputi menjaga kebersihan mulut dengan lembut, memilih makanan lunak, menghindari makanan yang memicu nyeri, dan memastikan anak cukup minum. Obat pereda nyeri atau obat oles hanya digunakan sesuai anjuran tenaga kesehatan, terutama pada anak. Sariawan yang berat, sering kambuh, atau mengganggu makan dan minum perlu diperiksa ( NIDCR, 2026)."},
       ],
     },
     {
@@ -172,10 +172,10 @@ export const materialGroups: { title: string; materials: Material[] }[] = [
       ],
     },
   ] },
-  { title: "Jenis dan Pertumbuhan gigi", materials: [
+  { title: "Jenis dan Pertumbuhan Gigi", materials: [
     {
       id: "tumbuh-gigi-anak",
-      title: "Jenis dan Pertumbuhan gigi",
+      title: "Jenis dan Pertumbuhan Gigi",
       image: "/img/materi-jenis-gigi.svg",
       imageAlt: "Perbandingan bentuk gigi seri, taring, geraham kecil, dan geraham besar",
       content: [

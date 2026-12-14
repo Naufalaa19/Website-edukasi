@@ -87,7 +87,7 @@ export function VisitorModal() {
             <X size={20} />
           </button>
           <div className="text-4xl mb-2">🦷</div>
-          <h2 className="text-xl font-bold leading-tight">Selamat Datang di KarangGigiEdu!</h2>
+          <h2 className="text-xl font-bold leading-tight">Selamat Datang di EduKesgi!</h2>
           <p className="text-teal-100 text-sm mt-1">
             Website edukasi kesehatan gigi & mulut untuk keluarga Indonesia
           </p>
@@ -215,7 +215,7 @@ export function VisitorModal() {
                 {form.institution ? ` — ${form.institution}` : ''}.
               </p>
               <p className="text-gray-400 text-xs mb-6">
-                Selamat belajar dan semoga informasi di KarangGigiEdu bermanfaat untuk keluarga Anda!
+                Selamat belajar dan semoga informasi di EduKesgi bermanfaat untuk keluarga Anda!
               </p>
               <div className="flex items-center justify-center gap-1 text-teal-500 text-xs mb-4">
                 <Heart size={13} fill="currentColor" />

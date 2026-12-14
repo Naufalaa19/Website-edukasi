@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { CheckCircle, XCircle, RefreshCw, Trophy, Star, ChevronRight, ArrowRight } from 'lucide-react';
@@ -187,6 +187,14 @@ export default function Quiz() {
   const [score, setScore] = useState(0);
   const [results, setResults] = useState<{ correct: boolean; selected: number }[]>([]);
   const [finished, setFinished] = useState(false);
+  const cardTop = useRef<HTMLDivElement>(null);
+  const firstRender = useRef(true);
+
+  // Saat mulai/pindah soal, gulirkan ke awal kartu di bawah navbar tetap agar bagian atas soal tidak tertutup
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return; }
+    cardTop.current?.scrollIntoView({ block: 'start' });
+  }, [started, finished, currentIndex]);
 
   const question = quizQuestions[currentIndex];
   const total = quizQuestions.length;
@@ -223,8 +231,8 @@ export default function Quiz() {
   const percentage = Math.round((score / total) * 100);
   const getStars = () => percentage >= 87 ? 3 : percentage >= 60 ? 2 : 1;
   const getGrade = () => {
-    if (percentage >= 87) return { label: 'Luar Biasa!', sub: 'Kamu ahli kesehatan gigi!', emoji: '🏆', color: 'text-teal-600' };
-    if (percentage >= 60) return { label: 'Bagus!', sub: 'Pengetahuanmu cukup baik tentang kesehatan gigi.', emoji: '😊', color: 'text-blue-600' };
+    if (percentage >= 87) return { label: 'Luar Biasa!', sub: 'Anda ahli kesehatan gigi!', emoji: '🏆', color: 'text-teal-600' };
+    if (percentage >= 60) return { label: 'Bagus!', sub: 'Pengetahuan Anda cukup baik tentang kesehatan gigi.', emoji: '😊', color: 'text-blue-600' };
     return { label: 'Perlu Belajar Lagi', sub: 'Yuk, baca materi edukasi kami untuk menambah pengetahuan!', emoji: '📚', color: 'text-amber-600' };
   };
 
@@ -240,12 +248,12 @@ export default function Quiz() {
             Quiz Kesehatan Gigi & Mulut
           </h1>
           <p className="text-indigo-100 text-lg">
-            Uji seberapa jauh pengetahuanmu tentang kesehatan gigi dan mulut. 15 soal pilihan ganda!
+            Uji seberapa jauh pengetahuan Anda tentang kesehatan gigi dan mulut. 15 soal pilihan ganda!
           </p>
         </div>
       </div>
 
-      <div className="max-w-3xl mx-auto px-4 py-12">
+      <div ref={cardTop} className="max-w-3xl mx-auto px-4 py-12 scroll-mt-16">
         {/* START SCREEN */}
         {!started && !finished && (
           <div className="bg-white rounded-3xl shadow-sm p-8 text-center border border-gray-100">

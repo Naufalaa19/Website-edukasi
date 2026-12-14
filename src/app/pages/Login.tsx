@@ -36,6 +36,7 @@ export default function Login() {
   const [mode, setMode] = useState<'masuk' | 'daftar'>(state?.next === '/admin' ? 'masuk' : 'daftar');
   const [f, setF] = useState({ name: '', email: '', password: '', institution: '', city: '' });
   const [show, setShow] = useState(false);
+  const [consent, setConsent] = useState(false);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -53,7 +54,8 @@ export default function Login() {
     try {
       if (mode === 'masuk') await login(f.email, f.password);
       else {
-        const r = await register(f);
+        if (!consent) { setErr('Centang persetujuan responden untuk melanjutkan pendaftaran.'); return; }
+        const r = await register({ ...f, consent });
         if (r.needsConfirm) { setInfo('Pendaftaran berhasil! Cek email Anda dan klik tautan konfirmasi, lalu masuk.'); setMode('masuk'); }
       }
     } catch (x: any) {
@@ -72,7 +74,7 @@ export default function Login() {
         <div className="relative h-full flex flex-col justify-between p-12 text-white">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl">🦷</div>
-            <span className="font-display text-xl">KarangGigiEdu</span>
+            <span className="font-display text-xl">EduKesgi</span>
           </div>
           <div>
             <p className="inline-flex items-center gap-2 text-sm bg-white/15 backdrop-blur px-3.5 py-1.5 rounded-full mb-5">
@@ -112,7 +114,7 @@ export default function Login() {
           )}
           <div className="lg:hidden flex items-center gap-2 mb-6">
             <span className="w-10 h-10 rounded-2xl bg-teal-600 flex items-center justify-center text-xl">🦷</span>
-            <span className="font-display text-xl text-teal-800">KarangGigiEdu</span>
+            <span className="font-display text-xl text-teal-800">EduKesgi</span>
           </div>
 
           <h2 className="font-display text-3xl text-teal-950 mb-1.5">
@@ -181,6 +183,13 @@ export default function Login() {
               </div>
             )}
 
+            {mode === 'daftar' && (
+              <label className="flex items-start gap-2.5 text-xs text-gray-600 leading-relaxed cursor-pointer">
+                <input type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); setErr(''); }} className="mt-0.5 h-4 w-4 accent-teal-600" />
+                <span>Saya bersedia menjadi responden penelitian. Peneliti yang berwenang dapat melihat riwayat login, konfirmasi bacaan, dan nilai kuesioner saya.</span>
+              </label>
+            )}
+
             {info && <p role="status" className="text-sm text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-2.5">{info}</p>}
             {err && <p role="alert" className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-4 py-2.5">{err}</p>}
             {!err && oauthError && <p role="alert" className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-4 py-2.5">Login belum selesai. Coba lagi, atau masuk dengan email.</p>}
@@ -200,7 +209,7 @@ export default function Login() {
           </form>
 
           <p className="text-xs text-gray-400 mt-6 leading-relaxed text-center">
-            Peneliti yang berwenang dapat melihat riwayat login, konfirmasi bacaan, dan nilai kuesioner Anda untuk penelitian edukasi kesehatan gigi.
+            Dengan masuk, Anda menyetujui bahwa peneliti yang berwenang dapat melihat riwayat login, konfirmasi bacaan, dan nilai kuesioner Anda untuk penelitian edukasi kesehatan gigi. Persetujuan eksplisit diminta pada langkah berikutnya.
           </p>
         </motion.div>
       </div>

@@ -1,14 +1,19 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
-import { Check, X, ArrowLeft, ArrowRight, Star, Flame, Trophy, RotateCcw, CloudOff, Home, CheckCircle2, XCircle } from 'lucide-react';
-import { questions, answerKey, getCategory } from '../data/evaluasiQuestions';
+import { Check, X, ArrowLeft, ArrowRight, Star, Trophy, RotateCcw, CloudOff, Home, CheckCircle2, XCircle } from 'lucide-react';
+import { questions, answerKey, getCategory, stagePlan } from '../data/evaluasiQuestions';
 import { useAuth } from '../lib/auth';
 
 type Mode = 'pretest' | 'posttest';
 type Ans = Record<number, 'B' | 'S'>;
 
-const PER_STAGE = 10;
+// Urutan tampil mengikuti pos (stagePlan); nomor butir tetap untuk kunci jawaban.
+const byNo = new Map(questions.map((x) => [x.no, x]));
+const ordered = stagePlan.flat().map((no) => byNo.get(no)!);
+const stageStarts = stagePlan.map((_, i) => stagePlan.slice(0, i).reduce((n, g) => n + g.length, 0));
+const stageIndexOf = (idx: number) => stageStarts.filter((st) => st <= idx).length - 1;
+const stageEndOf = (stage: number) => stageStarts[stage] + stagePlan[stage].length - 1;
 const stages = [
   { name: 'Pos Kebiasaan Menyikat', emoji: '🪥', blurb: 'Sikat, pasta, dan waktu menyikat', color: 'from-teal-400 to-emerald-500' },
   { name: 'Pos Gula & Karies', emoji: '🍬', blurb: 'Makanan, minuman, dan gigi berlubang', color: 'from-amber-400 to-orange-500' },
@@ -23,7 +28,7 @@ const cfg = {
   pretest: {
     title: 'Misi Pahlawan Gigi Sehat',
     kicker: 'MISI 1 · PRETEST',
-    intro: 'Selesaikan 4 pos petualangan dan kumpulkan XP. Jawab sesuai pengetahuan Anda saat ini, tidak ada jawaban yang dihakimi. Hasil ini menjadi titik awal belajar Anda.',
+    intro: 'Selesaikan 4 pos petualangan. Jawab sesuai pengetahuan Anda saat ini, tidak ada jawaban yang dihakimi. Hasil ini menjadi titik awal belajar Anda.',
     cta: 'Mulai Petualangan',
   },
   posttest: {
@@ -46,11 +51,18 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
   const lock = useRef(false);
 
   const c = cfg[mode];
-  const q = questions[idx];
-  const stageIdx = Math.floor(idx / PER_STAGE);
+  const q = ordered[idx];
+  const stageIdx = stageIndexOf(idx);
+  const stageEnd = stageEndOf(stageIdx);
   const answeredCount = Object.keys(answers).length;
-  const xp = answeredCount * 10 + Math.floor(answeredCount / 5) * 5;
-  const streakBonus = Math.floor(answeredCount / 5);
+  const topRef = useRef<HTMLDivElement>(null);
+  const mounted = useRef(false);
+
+  // Gulirkan ke awal kartu (di bawah navbar tetap) setiap pindah tahap/soal agar tidak tertutup navbar
+  useEffect(() => {
+    if (!mounted.current) { mounted.current = true; return; }
+    topRef.current?.scrollIntoView({ block: 'start' });
+  }, [phase, idx]);
   const firstName = (user?.name || '').split(' ')[0];
   const pre = useMemo(() => results.find((r) => r.type === 'pretest'), [results]);
 
@@ -79,17 +91,17 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
       setPicked(null);
       lock.current = false;
       if (idx === questions.length - 1) { finish(next); return; }
-      if ((idx + 1) % PER_STAGE === 0) { setPhase('stage'); return; }
+      if (idx === stageEnd) { setPhase('stage'); return; }
       setIdx(idx + 1);
     }, 420);
   }
 
-  const wrap = 'font-friendly min-h-screen bg-gradient-to-b from-[#e8f7f3] via-[#f6fbf9] to-[#fff8ec]';
+  const wrap = 'font-friendly min-h-screen scroll-mt-16 bg-gradient-to-b from-[#e8f7f3] via-[#f6fbf9] to-[#fff8ec]';
 
   // ─── INTRO ───
   if (phase === 'intro') {
     return (
-      <div className={wrap}>
+      <div ref={topRef} className={wrap}>
         <div className="max-w-3xl mx-auto px-5 py-10 sm:py-14">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center">
             <motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 2.4 }} className="text-7xl mb-3 select-none">🦷</motion.div>
@@ -105,7 +117,7 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
                 className="flex items-center gap-4 bg-white rounded-3xl p-4 border-2 border-white shadow-sm">
                 <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${s.color} flex items-center justify-center text-2xl shadow-md`}>{s.emoji}</div>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-extrabold text-gray-400 tracking-wider">POS {i + 1} · 10 PERNYATAAN</p>
+                  <p className="text-[11px] font-extrabold text-gray-400 tracking-wider">POS {i + 1} · {stagePlan[i].length} PERNYATAAN</p>
                   <p className="font-display text-lg text-teal-950 leading-tight">{s.name}</p>
                   <p className="text-xs text-gray-500 truncate">{s.blurb}</p>
                 </div>
@@ -114,10 +126,13 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
           </div>
 
           <div className="flex flex-wrap justify-center gap-2 mb-8 text-sm">
-            {['⭐ Kumpulkan XP', '🔥 Bonus kombo tiap 5 jawaban', '🏅 Raih lencana pos', '⏱️ ± 8 menit'].map((t) => (
+            {['⏱️ Tanpa batas waktu', '✍️ Jawab sesuai pengetahuan Anda', '🏅 Lencana tiap pos', '🕗 ± 8 menit'].map((t) => (
               <span key={t} className="px-3.5 py-1.5 rounded-full bg-white border border-teal-100 text-teal-800 font-semibold">{t}</span>
             ))}
           </div>
+          <p className="text-center text-sm text-gray-500 max-w-xl mx-auto mb-8 leading-relaxed">
+            Ini bukan perlombaan: tidak ada poin tambahan atau bonus kecepatan. Mohon jawab dengan teliti sesuai pengetahuan Anda saat ini.
+          </p>
 
           <div className="text-center">
             <button onClick={() => setPhase('play')} className="group inline-flex items-center gap-2.5 px-9 py-4 rounded-full bg-gradient-to-r from-teal-500 to-emerald-500 text-white font-display text-xl shadow-xl shadow-teal-500/30 hover:scale-[1.03] active:scale-95 transition">
@@ -135,7 +150,7 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
   if (phase === 'stage') {
     const s = stages[stageIdx];
     return (
-      <div className={`${wrap} flex items-center justify-center px-5`}>
+      <div ref={topRef} className={`${wrap} flex items-center justify-center px-5`}>
         <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 200, damping: 16 }}
           className="relative max-w-md w-full text-center bg-white rounded-[2rem] shadow-2xl shadow-teal-900/10 p-8 overflow-hidden">
           {['🎉', '⭐', '✨', '🎊', '⭐', '✨'].map((e, i) => (
@@ -145,10 +160,9 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
           <div className={`mx-auto w-24 h-24 rounded-full bg-gradient-to-br ${s.color} flex items-center justify-center text-5xl shadow-lg mb-4`}>{s.emoji}</div>
           <p className="text-xs font-extrabold tracking-[0.18em] text-teal-600 mb-1">POS {stageIdx + 1} SELESAI!</p>
           <h2 className="font-display text-3xl text-teal-950 mb-2">Lencana "{s.name.replace('Pos ', '')}"</h2>
-          <p className="text-gray-500 mb-5">Hebat, {firstName || 'Bapak/Ibu'}! {4 - stageIdx - 1 > 0 ? `Tinggal ${4 - stageIdx - 1} pos lagi.` : ''}</p>
+          <p className="text-gray-500 mb-5">Hebat, {firstName || 'Bapak/Ibu'}! {stagePlan.length - stageIdx - 1 > 0 ? `Tinggal ${stagePlan.length - stageIdx - 1} pos lagi.` : ''}</p>
           <div className="flex justify-center gap-3 mb-6">
-            <span className="px-4 py-2 rounded-2xl bg-amber-50 text-amber-700 font-bold flex items-center gap-1.5"><Star size={16} className="fill-amber-400 text-amber-400" />{xp} XP</span>
-            <span className="px-4 py-2 rounded-2xl bg-orange-50 text-orange-600 font-bold flex items-center gap-1.5"><Flame size={16} />Kombo ×{streakBonus}</span>
+            <span className="px-4 py-2 rounded-2xl bg-teal-50 text-teal-700 font-bold">{answeredCount} dari {questions.length} pernyataan terjawab</span>
           </div>
           <button onClick={() => { setIdx(idx + 1); setPhase('play'); }} className="w-full py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-display text-lg inline-flex items-center justify-center gap-2 transition">
             Lanjut ke {stages[stageIdx + 1]?.name} <ArrowRight size={18} />
@@ -161,7 +175,7 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
   // ─── SAVING ───
   if (phase === 'saving') {
     return (
-      <div className={`${wrap} flex items-center justify-center px-5`}>
+      <div ref={topRef} className={`${wrap} flex items-center justify-center px-5`}>
         <div className="text-center max-w-sm">
           {saveErr ? (
             <>
@@ -186,7 +200,7 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
     const cat = getCategory(final);
     const stars = final >= 36 ? 3 : final >= 24 ? 2 : 1;
     return (
-      <div className={wrap}>
+      <div ref={topRef} className={wrap}>
         <div className="max-w-2xl mx-auto px-5 py-10">
           <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="bg-white rounded-[2rem] shadow-2xl shadow-teal-900/10 p-8 text-center">
             <Trophy size={44} className="mx-auto text-amber-400 mb-2" />
@@ -201,7 +215,7 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
             <h2 className="font-display text-3xl text-teal-950">{rankTitle(final)}</h2>
             <p className="font-display text-7xl text-teal-600 my-2">{final}<span className="text-3xl text-teal-300">/40</span></p>
             <p className="text-gray-500 mb-1">{cat.emoji} Kategori <strong>{cat.label}</strong> · {Math.round((final / 40) * 100)}%</p>
-            <p className="text-amber-600 font-bold text-sm mb-5">+{xp} XP terkumpul</p>
+            <div className="mb-5" />
 
             {mode === 'posttest' && pre && (
               <div className="grid grid-cols-3 gap-2 mb-5 text-sm">
@@ -228,12 +242,12 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
             <div className="mt-6 bg-white rounded-3xl border border-gray-100 overflow-hidden">
               <p className="px-5 py-3.5 font-display text-teal-900 border-b border-gray-100">Pembahasan jawaban</p>
               <ul className="divide-y divide-gray-50 max-h-[28rem] overflow-y-auto">
-                {questions.map((x) => {
+                {ordered.map((x, n) => {
                   const ok = answers[x.no] === answerKey[x.no];
                   return (
                     <li key={x.no} className={`flex gap-3 px-5 py-3 text-sm ${ok ? '' : 'bg-red-50/60'}`}>
                       {ok ? <CheckCircle2 size={18} className="text-emerald-500 shrink-0 mt-0.5" /> : <XCircle size={18} className="text-red-500 shrink-0 mt-0.5" />}
-                      <span className="text-gray-700 flex-1">{x.no}. {x.text}</span>
+                      <span className="text-gray-700 flex-1">{n + 1}. {x.text}</span>
                       {!ok && <span className="text-xs text-gray-500 shrink-0">Jawaban: <b>{answerKey[x.no] === 'B' ? 'Benar' : 'Salah'}</b></span>}
                     </li>
                   );
@@ -248,17 +262,15 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
 
   // ─── PLAY ───
   const s = stages[stageIdx];
-  const inStage = idx % PER_STAGE;
+  const inStage = idx - stageStarts[stageIdx];
+  const stageSize = stagePlan[stageIdx].length;
   return (
-    <div className={wrap}>
+    <div ref={topRef} className={wrap}>
       <div className="max-w-2xl mx-auto px-4 sm:px-5 pt-5 pb-10">
         {/* HUD */}
         <div className="flex items-center justify-between mb-4">
           <span className="font-display text-teal-800 flex items-center gap-2"><span className="text-xl">🦷</span><span className="hidden sm:inline">{c.title}</span></span>
-          <div className="flex gap-2 text-sm font-bold">
-            <span className="px-3 py-1.5 rounded-full bg-amber-100 text-amber-700 flex items-center gap-1"><Star size={14} className="fill-amber-400 text-amber-400" />{xp} XP</span>
-            {streakBonus > 0 && <span className="px-3 py-1.5 rounded-full bg-orange-100 text-orange-600 flex items-center gap-1"><Flame size={14} />×{streakBonus}</span>}
-          </div>
+          <span className="px-3 py-1.5 rounded-full bg-teal-100 text-teal-700 text-sm font-bold">{answeredCount}/{questions.length} terjawab</span>
         </div>
 
         {/* Jalur pos */}
@@ -266,7 +278,7 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
           {stages.map((st, i) => (
             <div key={st.name} className="flex-1">
               <div className={`h-2.5 rounded-full overflow-hidden ${i < stageIdx ? 'bg-teal-500' : 'bg-teal-100'}`}>
-                {i === stageIdx && <div className="h-full bg-gradient-to-r from-teal-400 to-emerald-500 rounded-full transition-all duration-500" style={{ width: `${((inStage + (answers[q.no] ? 1 : 0)) / PER_STAGE) * 100}%` }} />}
+                {i === stageIdx && <div className="h-full bg-gradient-to-r from-teal-400 to-emerald-500 rounded-full transition-all duration-500" style={{ width: `${((inStage + (answers[q.no] ? 1 : 0)) / stageSize) * 100}%` }} />}
               </div>
               <p className={`text-center text-lg mt-1 ${i <= stageIdx ? '' : 'grayscale opacity-40'}`}>{i < stageIdx ? '✅' : st.emoji}</p>
             </div>
@@ -275,14 +287,14 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
 
         <div className="flex items-baseline justify-between mb-3 px-1">
           <p className="font-display text-teal-900">{s.name}</p>
-          <p className="text-sm font-bold text-teal-600">Soal {q.no} / 40</p>
+          <p className="text-sm font-bold text-teal-600">Soal {idx + 1} / {questions.length}</p>
         </div>
 
         {/* Kartu soal */}
         <motion.div key={q.no} initial={{ opacity: 0, x: 40, rotate: 1.5 }} animate={{ opacity: 1, x: 0, rotate: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 22 }}
           className="bg-white rounded-[2rem] shadow-xl shadow-teal-900/8 border-2 border-white p-6 sm:p-9 mb-5">
           <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r ${s.color} text-white text-xs font-extrabold tracking-wider mb-5`}>
-            {s.emoji} PERNYATAAN {inStage + 1}/{PER_STAGE}
+            {s.emoji} PERNYATAAN {inStage + 1}/{stageSize}
           </div>
           <p className="font-display text-2xl sm:text-[1.7rem] leading-snug text-teal-950 min-h-[8rem]">{q.text}</p>
           <p className="text-sm text-gray-400 mt-4">Apakah pernyataan di atas benar atau salah?</p>
@@ -302,9 +314,9 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
         </div>
 
         <div className="flex justify-between mt-6 text-sm">
-          <button onClick={() => idx > 0 && idx % PER_STAGE !== 0 && setIdx(idx - 1)} disabled={idx === 0 || idx % PER_STAGE === 0}
+          <button onClick={() => inStage > 0 && setIdx(idx - 1)} disabled={inStage === 0}
             className="inline-flex items-center gap-1.5 text-teal-700 disabled:opacity-30 font-semibold"><ArrowLeft size={16} />Sebelumnya</button>
-          {answers[q.no] && idx < questions.length - 1 && (idx + 1) % PER_STAGE !== 0 ? (
+          {answers[q.no] && idx < questions.length - 1 && idx !== stageEnd ? (
             <button onClick={() => setIdx(idx + 1)} className="inline-flex items-center gap-1.5 text-teal-700 font-semibold">Lewati ke berikutnya<ArrowRight size={16} /></button>
           ) : <span />}
         </div>

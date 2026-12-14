@@ -195,7 +195,7 @@ export default function GameTTS() {
       <div className="bg-gradient-to-br from-amber-500 to-orange-600 pt-24 pb-12 px-4 text-center">
         <div className="text-5xl mb-3">📝</div>
         <h1 className="text-white mb-2" style={{ fontSize: '2rem', fontWeight: 700 }}>TTS Kesehatan Gigi & Mulut</h1>
-        <p className="text-amber-100">Teka-Teki Silang istilah kesehatan gigi — klik kotak lalu ketik jawabanmu!</p>
+        <p className="text-amber-100">Teka-Teki Silang istilah kesehatan gigi — klik kotak lalu ketik jawaban Anda!</p>
       </div>
 
       <div className="max-w-6xl mx-auto px-4 py-8">
@@ -218,7 +218,7 @@ export default function GameTTS() {
           <div className="bg-green-50 border-2 border-green-300 rounded-2xl p-5 mb-6 text-center">
             <CheckCircle size={32} className="text-green-500 mx-auto mb-2" />
             <h3 className="text-green-800 mb-1" style={{ fontWeight: 700, fontSize: '1.1rem' }}>🎉 Selamat! Semua Benar!</h3>
-            <p className="text-green-700 text-sm">Kamu berhasil melengkapi TTS Kesehatan Gigi & Mulut dengan sempurna!</p>
+            <p className="text-green-700 text-sm">Anda berhasil melengkapi TTS Kesehatan Gigi & Mulut dengan sempurna!</p>
           </div>
         )}
 

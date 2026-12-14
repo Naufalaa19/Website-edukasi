@@ -101,7 +101,7 @@ export default function AdminVisitors() {
           <div className="bg-gradient-to-br from-teal-600 to-emerald-600 px-8 py-8 text-center text-white">
             <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4"><Shield size={30} /></div>
             <h1 className="text-xl font-bold">Panel Peneliti</h1>
-            <p className="text-teal-100 text-sm mt-1">Pemantauan responden KarangGigiEdu</p>
+            <p className="text-teal-100 text-sm mt-1">Pemantauan responden EduKesgi</p>
           </div>
           <div className="space-y-4 p-6 text-center text-sm">
             {loading ? <p role="status">Memeriksa akses…</p> : <p role="alert" className="text-red-700">{error}</p>}
@@ -132,7 +132,7 @@ export default function AdminVisitors() {
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 bg-teal-100 rounded-xl flex items-center justify-center"><ClipboardCheck size={18} className="text-teal-600" /></div>
             <div>
-              <h1 className="font-bold text-gray-900 text-sm">Panel Peneliti — KarangGigiEdu</h1>
+              <h1 className="font-bold text-gray-900 text-sm">Panel Peneliti — EduKesgi</h1>
               <p className="text-gray-500 text-xs">Login, bacaan, dan hasil kuesioner</p>
             </div>
           </div>

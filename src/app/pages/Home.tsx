@@ -10,6 +10,7 @@ import { Footer } from '../components/Footer';
 import { WHOStandards } from '../components/WHOStandards';
 import { ParentHub } from '../components/ParentHub';
 import { MaterialCatalog } from './MaterialLibrary';
+import { GAME_COUNT } from './Games';
 import { Gamepad2, HelpCircle, MessageSquare, ChevronRight, ClipboardList } from 'lucide-react';
 
 const interactiveFeatures = [
@@ -18,17 +19,17 @@ const interactiveFeatures = [
     icon: Gamepad2,
     emoji: '🎮',
     title: 'Games Edukatif',
-    desc: '7 game interaktif: Sikat Gigi, Pilah Makanan, TTS, Ular Tangga, Orang Tua Cerdas & Timer Sikat! Belajar sambil bermain!',
+    desc: `${GAME_COUNT} game dan alat interaktif: Sikat Semua Gigi, Baik atau Buruk, Cocokkan Masalah Gigi, TTS, Ular Tangga, Orang Tua Cerdas, dan Timer Sikat Gigi. Belajar sambil bermain!`,
     color: 'from-teal-400 to-cyan-500',
     btnColor: 'bg-teal-600 hover:bg-teal-700',
-    badge: '7 Game',
+    badge: `${GAME_COUNT} Game`,
   },
   {
     to: '/quiz',
     icon: HelpCircle,
     emoji: '❓',
     title: 'Quiz Pengetahuan',
-    desc: '15 soal pilihan ganda komprehensif tentang kesehatan gigi & mulut. Ukur seberapa jauh pemahamanmu!',
+    desc: '15 soal pilihan ganda komprehensif tentang kesehatan gigi & mulut. Ukur seberapa jauh pemahaman Anda!',
     color: 'from-indigo-400 to-purple-500',
     btnColor: 'bg-indigo-600 hover:bg-indigo-700',
     badge: '15 Soal',
@@ -73,7 +74,7 @@ export default function Home() {
               Belajar dengan Cara yang Menyenangkan
             </h2>
             <p className="text-gray-500 text-lg max-w-2xl mx-auto">
-              Lebih dari sekedar membaca — uji pengetahuan, mainkan game, dan berdiskusi bersama komunitas!
+              Lebih dari sekadar membaca — uji pengetahuan, mainkan game, dan berdiskusi bersama komunitas!
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">

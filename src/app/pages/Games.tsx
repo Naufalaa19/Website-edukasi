@@ -360,7 +360,7 @@ function MatchGame({ onExit }: { onExit: () => void }) {
             <h3 className="text-teal-700 mb-2" style={{ fontWeight: 700, fontSize: '1.2rem' }}>
               Semua Cocok! Skor: {score}/100
             </h3>
-            <p className="text-gray-500 text-sm mb-6">Kamu sekarang bisa mengenali masalah gigi dari gejalanya!</p>
+            <p className="text-gray-500 text-sm mb-6">Anda sekarang bisa mengenali masalah gigi dari gejalanya!</p>
             <button onClick={reset} className="bg-purple-600 text-white px-6 py-2.5 rounded-full hover:bg-purple-700 transition-colors flex items-center gap-2 mx-auto">
               <RefreshCw size={14} /> Main Lagi
             </button>
@@ -454,7 +454,7 @@ const GAMES = [
   {
     id: 'match',
     title: 'Cocokkan Masalah Gigi!',
-    desc: 'Hubungkan nama masalah gigi dengan gejalanya. Uji seberapa paham kamu tentang kesehatan gigi!',
+    desc: 'Hubungkan nama masalah gigi dengan gejalanya. Uji seberapa paham Anda tentang kesehatan gigi!',
     emoji: '🔗',
     color: 'from-purple-400 to-pink-500',
     badge: 'Pengetahuan',
@@ -467,7 +467,7 @@ const EXTRA_GAMES = [
   {
     route: '/games/tts',
     title: 'TTS Kesehatan Gigi',
-    desc: 'Teka-Teki Silang 8 kata seputar istilah kesehatan gigi dan mulut. Uji kosakata medismu!',
+    desc: 'Teka-Teki Silang 8 kata seputar istilah kesehatan gigi dan mulut. Uji kosakata medis Anda!',
     emoji: '📝',
     color: 'from-amber-400 to-orange-500',
     badge: 'Teka-Teki',
@@ -502,6 +502,9 @@ const EXTRA_GAMES = [
   },
 ];
 
+// Jumlah game yang benar-benar tersedia (dipakai juga di beranda agar konsisten)
+export const GAME_COUNT = GAMES.length + EXTRA_GAMES.length;
+
 export default function Games() {
   const [activeGame, setActiveGame] = useState<string | null>(null);
 
@@ -527,7 +530,7 @@ export default function Games() {
           <>
             <div className="text-center mb-10">
               <h2 className="text-gray-800 mb-2" style={{ fontSize: '1.5rem', fontWeight: 700 }}>Pilih Game</h2>
-              <p className="text-gray-500 text-sm">Tersedia <strong>7 game & alat interaktif</strong> tentang kesehatan gigi dan mulut</p>
+              <p className="text-gray-500 text-sm">Tersedia <strong>{GAME_COUNT} game & alat interaktif</strong> tentang kesehatan gigi dan mulut</p>
             </div>
 
             {/* Inline games */}
@@ -593,7 +596,7 @@ export default function Games() {
 
             {/* Tips */}
             <div className="mt-4 bg-teal-50 rounded-2xl p-6 border border-teal-100">
-              <h3 className="text-teal-800 mb-3" style={{ fontWeight: 600 }}>💡 Tahukah Kamu?</h3>
+              <h3 className="text-teal-800 mb-3" style={{ fontWeight: 600 }}>💡 Tahukah Anda?</h3>
               <div className="grid md:grid-cols-3 gap-4 text-sm text-teal-700">
                 <div className="flex gap-2"><span>🦷</span><span>Sikat gigi yang ideal adalah 2 menit, 2x sehari, dengan pasta berfluoride</span></div>
                 <div className="flex gap-2"><span>🧵</span><span>Benang gigi membersihkan 35% area gigi yang tidak bisa dijangkau sikat gigi</span></div>

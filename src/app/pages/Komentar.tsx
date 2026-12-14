@@ -332,7 +332,7 @@ export default function Komentar() {
                 <div className="flex-1 space-y-3">
                   <input
                     type="text"
-                    placeholder="Nama kamu"
+                    placeholder="Nama Anda"
                     value={form.name}
                     onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
                     maxLength={40}
@@ -485,7 +485,7 @@ export default function Komentar() {
                     <div className="bg-white/70 rounded-xl p-3 space-y-2">
                       <input
                         type="text"
-                        placeholder="Nama kamu"
+                        placeholder="Nama Anda"
                         value={replyName}
                         onChange={e => setReplyName(e.target.value)}
                         className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-xs bg-white focus:outline-none focus:border-teal-400"

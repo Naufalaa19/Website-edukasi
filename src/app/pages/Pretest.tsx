@@ -1,12 +1,15 @@
+import { useState } from 'react';
 import { LogOut } from 'lucide-react';
-import { useLocation } from 'react-router';
+import { Navigate, useLocation } from 'react-router';
 import { MissionTest } from '../components/MissionTest';
 import { useAuth } from '../lib/auth';
 import { getReturnPath } from '../lib/loginReturn';
 
 export default function Pretest() {
-  const { user, logout } = useAuth();
+  const { user, logout, hasPretest } = useAuth();
+  const [alreadyDone] = useState(hasPretest); // pretest hanya sekali per akun; selesai di halaman ini tidak memicu pengalihan
   const { state } = useLocation();
+  if (alreadyDone) return <Navigate to="/" replace />;
   return (
     <div className="relative">
       <div className="absolute top-3 right-3 z-10 flex items-center gap-2 text-xs text-teal-800 bg-white/80 backdrop-blur rounded-full pl-3 pr-1.5 py-1 border border-teal-100">

@@ -185,7 +185,7 @@ export default function GameUlarTangga() {
       // Win
       if (pos >= 100) {
         newPos[currentPlayer] = 100;
-        setMessage({ title: `🏆 ${playerNames[currentPlayer]} Menang!`, fact: `Selamat! Kamu berhasil menjaga kesehatan gigi sampai finish! Terus terapkan kebiasaan baik ini di kehidupan nyata.`, type: 'win' });
+        setMessage({ title: `🏆 ${playerNames[currentPlayer]} Menang!`, fact: `Selamat! Anda berhasil menjaga kesehatan gigi sampai finish! Terus terapkan kebiasaan baik ini di kehidupan nyata.`, type: 'win' });
         setScores(s => { const ns = [...s]; ns[currentPlayer] += 100; return ns; });
         setPhase('win');
         return newPos;

@@ -1,6 +1,7 @@
 import { Outlet, Navigate, useLocation } from 'react-router';
 import { ScrollToTop } from './ScrollToTop';
 import { AuthProvider, useAuth } from '../lib/auth';
+import Consent from '../pages/Consent';
 import { getReturnPath, readGoogleReturnPath } from '../lib/loginReturn';
 
 function Gate() {
@@ -16,6 +17,7 @@ function Gate() {
     );
   }
   if (!user) return pathname === '/login' ? <Outlet /> : <Navigate to="/login" replace state={{ next: next ?? (pathname === '/pretest' ? null : pathname + search + hash) }} />;
+  if (!isAdmin && !user.consentAt) return <Consent />;
   if (pathname === '/login') {
     const destination = next ?? readGoogleReturnPath();
     return <Navigate to={isAdmin || hasPretest || destination === '/admin' ? destination ?? (isAdmin ? '/admin' : '/') : '/pretest'} state={{ next: destination }} replace />;

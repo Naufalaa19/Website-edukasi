@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { supabase, isConfigured } from './supabaseClient';
 import { rememberGoogleReturnPath } from './loginReturn';
 
-export interface AuthUser { pretestDone?: boolean; id: string; name: string; email: string; institution?: string; city?: string }
+export interface AuthUser { consentAt?: string; pretestDone?: boolean; id: string; name: string; email: string; institution?: string; city?: string }
 export interface ResultRow { type: 'pretest' | 'posttest'; score: number; total: number; at: string }
 
 interface Ctx {
@@ -13,9 +13,10 @@ interface Ctx {
   ready: boolean;
   hasPretest: boolean;
   login: (email: string, password: string) => Promise<void>;
-  register: (f: { name: string; email: string; password: string; institution?: string; city?: string }) => Promise<{ needsConfirm: boolean }>;
+  register: (f: { name: string; email: string; password: string; institution?: string; city?: string; consent?: boolean }) => Promise<{ needsConfirm: boolean }>;
   loginGoogle: () => Promise<void>;
   canPreview: boolean;
+  giveConsent: () => Promise<void>;
   loginPreview: () => void;
   logout: () => Promise<void>;
   saveResult: (type: 'pretest' | 'posttest', score: number, answers: unknown) => Promise<{ synced: boolean }>;
@@ -34,6 +35,7 @@ const toUser = (s: Session | null): AuthUser | null => {
     institution: m.institution,
     city: m.city,
     pretestDone: m.pretest_done === true,
+    consentAt: typeof m.consent_at === 'string' ? m.consent_at : undefined,
   };
 };
 
@@ -53,7 +55,7 @@ const friendly = (msg: string) => {
 const PREVIEW_KEY = 'kge_preview_user';
 const PREVIEW_ID = 'preview-tamu';
 const inFrame = () => { try { return window.top !== window; } catch { return true; } };
-const previewUser = (): AuthUser => ({ id: PREVIEW_ID, name: 'Tamu Pratinjau', email: 'pratinjau@lokal' });
+const previewUser = (): AuthUser => ({ id: PREVIEW_ID, name: 'Tamu Pratinjau', email: 'pratinjau@lokal', consentAt: 'pratinjau' });
 const isPreviewActive = () => inFrame() && sessionStorage.getItem(PREVIEW_KEY) === '1';
 
 const PENDING_KEY = 'kge_pending_results';
@@ -95,7 +97,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const failed: any[] = [];
     for (const r of mine) {
       const { error } = await supabase.from('results').insert(r);
-      if (error) failed.push(r);
+      if (error && error.code !== '23505') failed.push(r); // 23505 = sudah tercatat (satu kali per akun)
     }
     writePending([...rest, ...failed]);
     if (failed.length < mine.length) await loadResults(uid);
@@ -161,7 +163,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         password: f.password,
         options: {
           emailRedirectTo: window.location.origin + '/login',
-          data: { name: f.name.trim(), institution: f.institution || '', city: f.city || '' },
+          data: { name: f.name.trim(), institution: f.institution || '', city: f.city || '', ...(f.consent ? { consent_at: new Date().toISOString() } : {}) },
         },
       });
       if (error) throw new Error(friendly(error.message));
@@ -176,6 +178,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setResults([]);
       setUser(previewUser());
       setReady(true);
+    },
+    giveConsent: async () => {
+      guard();
+      const consent_at = new Date().toISOString();
+      const { error } = await supabase.auth.updateUser({ data: { consent_at } });
+      if (error) throw new Error(friendly(error.message));
+      setUser((u) => (u ? { ...u, consentAt: consent_at } : u));
     },
     loginGoogle: async () => {
       guard();
@@ -207,7 +216,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         if (!isConfigured) throw new Error('not configured');
         const { error } = await supabase.from('results').insert(row);
-        if (error) throw error;
+        if (error && error.code !== '23505') throw error;
       } catch (e) {
         // jangan hilangkan data responden: simpan di perangkat lalu kirim otomatis nanti
         synced = false;

@@ -126,7 +126,7 @@ const SCENARIOS: Scenario[] = [
       'Mulai batasi secara bertahap, konsultasikan ke dokter gigi jika masih berlanjut di usia 4-5 tahun',
     ],
     correct: 3,
-    explanation: 'Mengisap jempol sampai usia 3 tahun masih dalam batas normal (non-nutritive sucking). Namun jika berlanjut setelah usia 4-5 tahun, dapat mempengaruhi perkembangan rahang, posisi gigi depan, dan pola bicara. Penghentian paksa dan traumatis justru tidak efektif.',
+    explanation: 'Mengisap jempol sampai usia 3 tahun masih dalam batas normal (non-nutritive sucking). Namun jika berlanjut setelah usia 4-5 tahun, dapat memengaruhi perkembangan rahang, posisi gigi depan, dan pola bicara. Penghentian paksa dan traumatis justru tidak efektif.',
     tip: 'Jika kebiasaan mengisap jempol berlanjut di atas usia 4-5 tahun, konsultasikan ke dokter gigi anak. Dokter dapat membantu dengan pendekatan positif dan jika perlu, mouth guard khusus.',
     source: 'AAPD Policy on Non-Nutritive Sucking Habits (2023); Proffit WR Contemporary Orthodontics (2018)',
   },
