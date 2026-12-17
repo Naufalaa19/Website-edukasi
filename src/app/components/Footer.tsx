@@ -1,3 +1,4 @@
+import { DentalLogo } from '../components/DentalIcon';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { Link } from 'react-router';
 import { materialGroups } from '../data/validatedMaterials';
@@ -19,11 +20,7 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Link to="/" className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-teal-600 flex items-center justify-center flex-shrink-0">
-                <svg viewBox="0 0 24 24" fill="white" className="w-6 h-6">
-                  <path d="M12 2C8 2 4 5 4 8c0 2 1 4 1 6s-1 4-1 6c0 1.5 1.5 2 3 2 1 0 2-.5 2.5-1.5L12 18l2.5 2.5C15 21.5 16 22 17 22c1.5 0 3-.5 3-2 0-2-1-4-1-6s1-4 1-6c0-3-4-6-8-6z"/>
-                </svg>
-              </div>
+              <DentalLogo />
               <div>
                 <span className="text-white font-bold text-lg leading-tight block">EduKesgi</span>
                 <span className="text-gray-400 text-xs">Kesehatan Gigi & Mulut</span>

@@ -1,3 +1,4 @@
+import { DentalLogo, DentalIcon, dentalTone } from '../components/DentalIcon';
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronRight, Share2 } from 'lucide-react';
 import { Link, Navigate, useParams } from 'react-router';
@@ -15,18 +16,20 @@ function MaterialCard({ material }: { material: Item }) {
     <Link
       id={`topik-${material.id}`}
       to={`/materi/${material.id}`}
-      className="group block h-full scroll-mt-24 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl target:border-teal-400 target:ring-2 target:ring-teal-200"
+      data-tone={dentalTone(material.id)}
+      className="group dental-card flex flex-col h-full scroll-mt-24 overflow-hidden target:ring-2 target:ring-teal-500"
     >
-      <div className="relative aspect-video overflow-hidden bg-teal-50">
+      <div className="relative shrink-0 aspect-video overflow-hidden bg-teal-50">
         <img src={material.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-        <span className="absolute left-3 top-3 rounded-full bg-teal-500 px-3 py-1 text-xs font-medium text-white">{material.category}</span>
+        <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] text-balance rounded-2xl bg-teal-800/95 px-3 py-1 text-xs font-medium text-white">{material.category}</span>
       </div>
-      <div className="p-5">
-        <h3 className="mb-4 line-clamp-2 text-gray-900 transition-colors group-hover:text-teal-600" style={{ fontSize: '0.95rem', fontWeight: 600, lineHeight: 1.4 }}>
-          {material.title}
-        </h3>
-        <div className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-50 py-2.5 text-sm font-medium text-teal-700 transition-all duration-300 group-hover:bg-teal-600 group-hover:text-white">
+      <div className="flex flex-1 flex-col px-5 pb-5">
+        <div className="topic-row">
+          <DentalIcon topic={material.id} />
+          <h3 className="font-bold leading-snug text-slate-900">{material.title}</h3>
+        </div>
+        <div className="topic-action">
           Baca Materi →
         </div>
       </div>
@@ -308,12 +311,16 @@ export function MaterialDetail() {
       <Header />
 
       {/* Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-teal-600 via-teal-700 to-cyan-800 pt-16">
-        <div className="absolute right-0 top-0 h-72 w-72 -translate-y-1/2 translate-x-1/2 rounded-full bg-white/5" />
-        <div className="absolute bottom-0 left-0 h-80 w-80 -translate-x-1/2 translate-y-1/2 rounded-full bg-white/5" />
-        <div className="relative mx-auto max-w-4xl px-6 py-12 md:py-16">
-          <span className="mb-3 inline-block rounded-full bg-teal-400/90 px-3 py-1 text-xs font-medium text-white">{material.category}</span>
-          <h1 className="leading-tight text-white" style={{ fontSize: 'clamp(1.4rem, 3.2vw, 2.2rem)', fontWeight: 700 }}>{material.title}</h1>
+      <div className="pt-16">
+        <div className="material-banner" data-tone={dentalTone(material.id)}>
+          <div className="banner-bubbles" aria-hidden="true"><i /><i /><i /><i /></div>
+          <div className="relative mx-auto max-w-4xl px-6 py-10 md:py-14 detail-heading">
+            <DentalIcon topic={material.id} />
+            <div>
+              <span className="mb-3 inline-block rounded-full bg-teal-50 px-3 py-1 text-xs font-medium text-teal-900">{material.category}</span>
+              <h1 className="leading-tight text-white" style={{ fontSize: 'clamp(1.4rem, 3.2vw, 2.2rem)', fontWeight: 700 }}>{material.title}</h1>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -359,10 +366,10 @@ export function MaterialDetail() {
             <h3 className="mb-4 text-gray-800" style={{ fontSize: '0.95rem', fontWeight: 600 }}>Materi Lainnya</h3>
             <div className="space-y-4">
               {related.map((item) => (
-                <Link key={item.id} to={`/materi/${item.id}`} className="group flex gap-3">
+                <Link key={item.id} to={`/materi/${item.id}`} data-tone={dentalTone(item.id)} className="group dental-card related-frame flex gap-3 p-3">
                   <img src={item.image} alt="" className="h-16 w-16 flex-shrink-0 rounded-xl object-cover transition-opacity group-hover:opacity-90" />
                   <div>
-                    <span className="text-xs font-medium text-teal-600">{item.category}</span>
+                    <span className="text-xs font-medium text-teal-800">{item.category}</span>
                     <p className="mt-0.5 line-clamp-3 text-xs leading-snug text-gray-700 transition-colors group-hover:text-teal-600">{item.title}</p>
                   </div>
                 </Link>
@@ -370,7 +377,7 @@ export function MaterialDetail() {
             </div>
 
             <div className="mt-6 rounded-2xl bg-teal-600 p-5 text-white">
-              <div className="mb-2 text-2xl">🦷</div>
+              <DentalLogo />
               <p className="mb-1 text-sm font-semibold">Ada pertanyaan tentang gigi Anda?</p>
               <p className="mb-4 text-xs text-teal-100">Diskusikan di papan komentar atau hubungi kami.</p>
               <Link to="/komentar" className="block rounded-xl bg-white py-2 text-center text-xs font-semibold text-teal-700 transition-colors hover:bg-teal-50">

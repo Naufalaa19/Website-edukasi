@@ -11,47 +11,36 @@ import { WHOStandards } from '../components/WHOStandards';
 import { ParentHub } from '../components/ParentHub';
 import { MaterialCatalog } from './MaterialLibrary';
 import { GAME_COUNT } from './Games';
-import { Gamepad2, HelpCircle, MessageSquare, ChevronRight, ClipboardList } from 'lucide-react';
+import { ActivityArt } from '../components/ActivityArt';
+import { ChevronRight } from 'lucide-react';
 
 const interactiveFeatures = [
   {
     to: '/games',
-    icon: Gamepad2,
-    emoji: '🎮',
+    icon: 'games',
     title: 'Games Edukatif',
     desc: `${GAME_COUNT} game dan alat interaktif: Sikat Semua Gigi, Baik atau Buruk, Cocokkan Masalah Gigi, TTS, Ular Tangga, Orang Tua Cerdas, dan Timer Sikat Gigi. Belajar sambil bermain!`,
-    color: 'from-teal-400 to-cyan-500',
-    btnColor: 'bg-teal-600 hover:bg-teal-700',
     badge: `${GAME_COUNT} Game`,
   },
   {
     to: '/quiz',
-    icon: HelpCircle,
-    emoji: '❓',
+    icon: 'quiz',
     title: 'Quiz Pengetahuan',
     desc: '15 soal pilihan ganda komprehensif tentang kesehatan gigi & mulut. Ukur seberapa jauh pemahaman Anda!',
-    color: 'from-indigo-400 to-purple-500',
-    btnColor: 'bg-indigo-600 hover:bg-indigo-700',
     badge: '15 Soal',
   },
   {
     to: '/evaluasi',
-    icon: ClipboardList,
-    emoji: '📋',
+    icon: 'posttest',
     title: 'Posttest Orang Tua',
     desc: 'Misi akhir 40 pernyataan Benar/Salah (sama dengan pretest) untuk melihat kemajuan pengetahuan Anda.',
-    color: 'from-amber-400 to-orange-500',
-    btnColor: 'bg-amber-600 hover:bg-amber-700',
     badge: '40 Soal',
   },
   {
     to: '/komentar',
-    icon: MessageSquare,
-    emoji: '💬',
+    icon: 'comments',
     title: 'Papan Komentar',
     desc: 'Papan diskusi interaktif ala Padlet. Bagikan pengalaman, tips, atau tanyakan sesuatu kepada komunitas!',
-    color: 'from-pink-400 to-rose-500',
-    btnColor: 'bg-pink-600 hover:bg-pink-700',
     badge: 'Komunitas',
   },
 ];
@@ -79,17 +68,14 @@ export default function Home() {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {interactiveFeatures.map((feat) => (
-              <Link key={feat.to} to={feat.to} className="group bg-white rounded-3xl border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                <div className={`h-36 bg-gradient-to-br ${feat.color} flex items-center justify-center relative overflow-hidden`}>
-                  <span className="text-7xl group-hover:scale-110 transition-transform duration-300 select-none">{feat.emoji}</span>
-                  <span className="absolute top-3 right-3 bg-white/20 text-white text-xs px-2.5 py-1 rounded-full backdrop-blur-sm">{feat.badge}</span>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-gray-900 mb-2 group-hover:text-teal-600 transition-colors" style={{ fontWeight: 700, fontSize: '1.1rem' }}>
+              <Link key={feat.to} to={feat.to} className="activity-card" data-activity={feat.icon}>
+                <ActivityArt icon={feat.icon} badge={feat.badge} />
+                <div className="flex flex-col flex-1 p-6">
+                  <h3 className="text-gray-900 mb-2" style={{ fontWeight: 700, fontSize: '1.1rem' }}>
                     {feat.title}
                   </h3>
-                  <p className="text-gray-500 text-sm leading-relaxed mb-5">{feat.desc}</p>
-                  <div className={`inline-flex items-center gap-2 ${feat.btnColor} text-white text-sm px-5 py-2.5 rounded-full transition-colors`}>
+                  <p className="text-slate-600 text-sm leading-relaxed mb-5">{feat.desc}</p>
+                  <div className="activity-start">
                     Mulai <ChevronRight size={14} />
                   </div>
                 </div>

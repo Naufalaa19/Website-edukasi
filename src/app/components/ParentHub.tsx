@@ -1,43 +1,33 @@
-import { ArrowRight, Heart, Shield } from 'lucide-react';
+import { ActivityArt } from './ActivityArt';
+import { DentalIcon, dentalTone } from '../components/DentalIcon';
+import { ArrowRight, Heart, Shield, Gamepad2 } from 'lucide-react';
 import { Link } from 'react-router';
 import { materials } from '../data/validatedMaterials';
 
 const tools = [
   {
     to: '/tools/timer',
-    emoji: '⏱️',
+    icon: 'timer',
     title: 'Timer Sikat Gigi',
     desc: '2 menit interaktif dengan panduan area per area. Jadikan sikat gigi lebih menyenangkan!',
-    color: 'bg-teal-500',
-    bg: 'bg-teal-50',
-    border: 'border-teal-200',
   },
   {
     to: '/games/ortu',
-    emoji: '👨‍👩‍👧',
+    icon: 'parents',
     title: 'Orang Tua Cerdas',
     desc: '8 skenario nyata tentang keputusan kesehatan gigi anak. Uji dan tingkatkan pengetahuan Anda!',
-    color: 'bg-orange-500',
-    bg: 'bg-orange-50',
-    border: 'border-orange-200',
   },
   {
     to: '/games/tts',
-    emoji: '📝',
+    icon: 'crossword',
     title: 'TTS Gigi Sehat',
     desc: 'Teka-teki silang istilah kesehatan gigi yang edukatif. Belajar sambil bermain!',
-    color: 'bg-amber-500',
-    bg: 'bg-amber-50',
-    border: 'border-amber-200',
   },
   {
     to: '/games/ular-tangga',
-    emoji: '🎲',
+    icon: 'ladder',
     title: 'Ular Tangga',
     desc: 'Permainan papan 2 pemain dengan fakta kesehatan gigi. Main bersama anak!',
-    color: 'bg-emerald-500',
-    bg: 'bg-emerald-50',
-    border: 'border-emerald-200',
   },
 ];
 
@@ -80,7 +70,7 @@ export function ParentHub() {
               <Link
                 key={article.id}
                 to={`/materi/${article.id}`}
-                className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-0.5 transition-all group"
+                data-tone={dentalTone(article.id)} className="dental-card overflow-hidden group"
               >
                 <div className="h-36 overflow-hidden relative">
                   <img
@@ -93,8 +83,9 @@ export function ParentHub() {
                     <span className="bg-orange-500 text-white text-xs px-2 py-0.5 rounded-full">{article.category}</span>
                   </div>
                 </div>
-                <div className="p-4">
-                  <h4 className="text-gray-800 text-sm leading-snug mb-2 line-clamp-2 group-hover:text-teal-700 transition-colors" style={{ fontWeight: 600 }}>
+                <div className="topic-row px-3">
+                  <DentalIcon topic={article.id} />
+                  <h4 className="text-gray-800 text-sm leading-snug group-hover:text-teal-700 transition-colors" style={{ fontWeight: 600 }}>
                     {article.title}
                   </h4>
                 </div>
@@ -106,20 +97,21 @@ export function ParentHub() {
         {/* Interactive Tools */}
         <div>
           <h3 className="text-gray-800 mb-6" style={{ fontWeight: 700, fontSize: '1.25rem' }}>
-            🎮 Tools & Games Interaktif
+            <Gamepad2 className="inline-block mr-1 text-teal-700" /> Tools & Games Interaktif
           </h3>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             {tools.map(tool => (
               <Link
                 key={tool.to}
                 to={tool.to}
-                className={`${tool.bg} border-2 ${tool.border} rounded-2xl p-5 hover:shadow-md hover:-translate-y-0.5 transition-all group`}
+                className="activity-card activity-tool"
+                data-activity={tool.icon}
               >
-                <div className="text-3xl mb-3">{tool.emoji}</div>
-                <h4 className="text-gray-800 font-semibold text-sm mb-1.5">{tool.title}</h4>
-                <p className="text-gray-500 text-xs leading-relaxed mb-3">{tool.desc}</p>
-                <div className="flex items-center gap-1 text-teal-600 text-xs font-medium group-hover:gap-2 transition-all">
-                  Mulai <ArrowRight size={12} />
+                <ActivityArt icon={tool.icon} />
+                <div className="flex flex-col flex-1 p-5">
+                  <h4 className="text-gray-900 font-bold text-base mb-2">{tool.title}</h4>
+                  <p className="text-slate-600 text-sm leading-relaxed mb-4">{tool.desc}</p>
+                  <div className="activity-start">Mulai <ArrowRight size={14} /></div>
                 </div>
               </Link>
             ))}

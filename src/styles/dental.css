@@ -1,0 +1,247 @@
+/* Tinted frames for neutral panels only, leaving feedback and input states intact. */
+:is(div, section, form, a, details).bg-white:is(.rounded-2xl, .rounded-3xl, .rounded-\[2rem\]),
+#faq .rounded-2xl {
+  background: radial-gradient(ellipse at top right, #caede980, transparent 52%), linear-gradient(125deg, #f2fffb, #f7faff);
+  border-color: #cae8e5;
+}
+.grid > :is(div, a).bg-white:is(.rounded-2xl,.rounded-3xl):nth-child(3n+2) {
+  background: linear-gradient(130deg,#fff8ea,#ffede4);
+  border-color:#f3dfcd;
+}
+.grid > :is(div, a).bg-white:is(.rounded-2xl,.rounded-3xl):nth-child(3n) {
+  background: linear-gradient(130deg,#edf8ff,#efedff);
+  border-color:#dae2f9;
+}
+.dental-logo { width:44px; height:44px; object-fit:contain; filter:drop-shadow(0 3px 3px #02393930); }
+.entry-panel {
+  background: radial-gradient(ellipse at 100% 0%,#afebe4,transparent 52%),radial-gradient(ellipse at bottom left,#cfe5ff, transparent 60%),#e7faf5;
+}
+.entry-card {
+  padding:clamp(18px, 2.6vw, 40px);
+  border:1px solid #fff;
+  border-radius:32px;
+  background:linear-gradient(135deg,#ffffffed,#f1fffae8);
+  box-shadow:0 18px 65px #00494416;
+}
+.entry-card :is(button,input).bg-white { border-width:1px; border-radius:14px; box-shadow:0 2px 4px #07565408; }
+.entry-card input::placeholder {color:#64748b}
+.entry-card button[type=submit], .topic-action {
+  background:linear-gradient(110deg,#007e73,#007577);
+  color:white;
+  font-weight:700;
+  box-shadow:inset 0 1px 0 #ffffff66,0 4px 9px #036a6324;
+}
+.entry-card button[type=submit]:hover, .dental-card:is(:hover,:focus-visible) .topic-action {background:#006760}
+[data-tone=mint] {--tone:#55d9c3}
+[data-tone=peach] {--tone:#ffb065}
+[data-tone=sky] {--tone:#75c1ff}
+[data-tone=lilac] {--tone:#bc9bff}
+[data-tone=leaf] {--tone:#9fdb76}
+[data-tone=rose] {--tone:#ff96a5}
+#materi,#fitur {background:linear-gradient(165deg,#e6f9f5,#f6fafc 470px,#f1f7fa)}
+#materi :is(h1,h2),#fitur h2 {color:#073e42;letter-spacing:-.025em;line-height:1.2}
+#materi p,#fitur p {color:#425569}
+.dental-card {
+  --wash:color-mix(in srgb,var(--tone) 27%,white);
+  border:1px solid color-mix(in srgb,var(--tone) 46%,white);
+  border-radius:24px;
+  background:linear-gradient(120deg,var(--wash), color-mix(in srgb,var(--tone) 9%,white));
+  box-shadow:0 6px 18px #0b42420c, inset 0 1px 0 #ffffffc9;
+}
+.feature-frame {
+  background:radial-gradient(circle at 97% 0%,transparent 62px,#ffffff85 63px,transparent 65px),radial-gradient(circle at 97% 0%,#ffffff60 46px,transparent 47px),linear-gradient(145deg,var(--wash),color-mix(in srgb,var(--tone) 10%,white));
+}
+.feature-frame .dental-icon {margin-bottom:18px}
+.related-frame {border-radius:18px}
+.topic-row,.detail-heading {display:flex;align-items:center;gap:clamp(12px,1.1vw,18px)}
+.topic-row {padding-block:16px;flex:1;overflow-wrap:anywhere}
+.topic-action {text-align:center; padding:12px; font-size:.9rem; border-radius:14px}
+.dental-icon {
+  flex:none;
+  width:72px;
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  border-radius:32%;
+  border:1px solid #fffe;
+  background:linear-gradient(145deg,#fff, color-mix(in srgb,var(--tone) 42%,white));
+  box-shadow: inset 0 -3px 5px #ffffff80, 0 5px 12px #24456114;
+}
+.dental-icon img {width:83%;height:83%;object-fit:contain; filter:drop-shadow(0 4px 3px #142f5029)}
+@media(min-width:768px){.dental-icon{width:88px}}
+@media(max-width:480px){#materi h1,#materi h2.mb-4,#fitur h2 {font-size:1.85rem!important}}
+:is(.dental-card,#materi a,#materi summary):focus-visible {outline:3px solid #005f61;outline-offset:4px}
+@keyframes dental-float {50%{transform:translateY(-4px) rotate(1.5deg)}}
+@media(prefers-reduced-motion:no-preference){
+  .dental-icon img {animation:dental-float 5s ease-in-out infinite}
+  .dental-card:nth-child(even) .dental-icon img {animation-delay:-2s}
+  .dental-card,.dental-icon {transition:transform .3s ease,box-shadow .3s ease}
+  @media(hover:hover){
+    .dental-card:hover {transform:translateY(-3px);box-shadow:0 12px 25px #153e5517}
+    .dental-card:hover .dental-icon {transform:perspective(350px) rotateY(-12deg) rotateZ(-4deg) scale(1.06)}
+  }
+}
+@media(prefers-reduced-motion:reduce){.dental-card img {transform:none!important;transition:none; scale:none!important}}
+
+/* Interactive feature and parent tool collections */
+[data-activity=games], [data-activity=timer] { --tone:#47daca; --ink:#006d68 }
+[data-activity=quiz] { --tone:#b194ff; --ink:#6442b9 }
+[data-activity=posttest] { --tone:#ffbd55; --ink:#ab4a00 }
+[data-activity=comments] { --tone:#ff88b2; --ink:#af205d }
+[data-activity=parents] { --tone:#ffa678; --ink:#a93f23 }
+[data-activity=crossword] { --tone:#75c3ff; --ink:#1558aa }
+[data-activity=ladder] { --tone:#95d968; --ink:#33711f }
+.activity-card {
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border-radius:26px;
+  border:1px solid color-mix(in srgb,var(--tone) 58%,white);
+  background:linear-gradient(160deg,white 15%,color-mix(in srgb,var(--tone) 15%,white));
+  box-shadow:0 5px 0 color-mix(in srgb,var(--tone) 32%,white),0 14px 25px #1644540d;
+}
+.activity-card:focus-visible,.brand-lockup:focus-visible {outline:3px solid #036760;outline-offset:5px}
+.activity-art {
+  position:relative;
+  display:grid;
+  place-items:center;
+  height:180px;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 90%,#ffffffa8,transparent 65%),
+    linear-gradient(145deg,color-mix(in srgb,var(--tone) 36%,white),var(--tone));
+  box-shadow:inset 0 2px 4px #fffb;
+}
+.activity-badge {
+  position:absolute;
+  top:10px;
+  right:12px;
+  padding:4px 11px;
+  font-size:.75rem;
+  font-weight:700;
+  color:var(--ink);
+  border-radius:20px;
+  background:#fffffff2;
+  box-shadow:0 3px 8px #19345110;
+}
+.activity-stage {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:100%;
+  padding-top:14px;
+  background:repeating-radial-gradient(circle at 50% 55%,transparent 0 80px,#fff5 81px,transparent 83px 102px);
+}
+.activity-stage::before {
+  content:'';
+  position:absolute;
+  bottom:10%;
+  width:42%;
+  height:8%;
+  border-radius:50%;
+  background:radial-gradient(ellipse,var(--ink),transparent 70%);
+  opacity:.26;
+  filter:blur(3px);
+}
+.activity-stage img {
+  width:142px;
+  height:114px;
+  object-fit:contain;
+  filter:drop-shadow(0 7px 4px #17234823);
+}
+.activity-tool .activity-art {height:143px}
+.activity-tool .activity-stage {padding:0}
+.activity-tool img {height:100px}
+.activity-start {
+  display:inline-flex;
+  align-self:flex-start;
+  align-items:center;
+  gap:8px;
+  margin-top:auto;
+  background:var(--ink);
+  color:white;
+  font-size:14px;
+  font-weight:600;
+  padding:10px 20px;
+  border-radius:40px;
+  box-shadow:inset 0 2px 2px #ffffff42,0 3px 0 color-mix(in srgb,var(--ink) 74%,black);
+}
+
+/* A tinted light source, layered waves and bubbles frame the topic art. */
+.material-banner {
+  --base:color-mix(in srgb,var(--tone) 35%,#002b39);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:radial-gradient(ellipse 42% 165% at 5% 0%,var(--tone),transparent 88%),
+    radial-gradient(ellipse 40% 150% at 105% 110%,var(--tone),transparent),
+    linear-gradient(110deg,var(--base),#033e50 55%,var(--base));
+}
+.material-banner::before,.material-banner::after {
+  content:'';
+  position:absolute;
+  width:80%;
+  height:110%;
+  border-radius:50%;
+  transform:rotate(-13deg);
+  left:45%;
+  top:83%;
+  background:linear-gradient(145deg,#ffffff12,transparent 35%,var(--tone));
+  box-shadow:inset 0 3px 7px #ffffff46,0 -6px 24px #01193c16;
+  z-index:-1;
+}
+.material-banner::after {top:91%;left:54%;transform:rotate(-9deg)}
+.detail-heading {gap:30px}
+.detail-heading .dental-icon {
+  position:relative;
+  width:140px;
+  border-radius:50%;
+  box-shadow:inset 0 5px 7px white,inset 0 -8px 12px #1648562e,0 9px 0 #fff4,0 17px 23px #001d3759,0 0 0 13px #ffffff17,0 0 0 28px #ffffff0d;
+}
+.detail-heading .dental-icon img {width:78%;height:78%}
+.detail-heading h1 {text-wrap:balance;text-shadow:0 3px 8px #08213b45}
+.detail-heading div > span {background:color-mix(in srgb,var(--tone) 25%,white)}
+.banner-bubbles {position:absolute;inset:0;pointer-events:none}
+.banner-bubbles i, .activity-art::before, .activity-art::after {
+  content:'';
+  position:absolute;
+  border-radius:50%;
+  aspect-ratio:1;
+  background:radial-gradient(circle at 30% 22%,white,transparent 15%),radial-gradient(circle at 65% 72%,#ffffff55,transparent 52%),linear-gradient(135deg,#fff9,transparent 47%,#ffffff35);
+  box-shadow:inset 1px 2px 3px #fffa,inset -3px -4px 6px #012c511a,0 5px 8px #0027491c;
+}
+.activity-art::before {width:23px;left:12%;top:21%}
+.activity-art::after {width:14px;right:14%;bottom:26%}
+.banner-bubbles i:first-child {width:48px;left:5%;bottom:20%}
+.banner-bubbles i:nth-child(2) {width:19px;left:10%;top:20%}
+.banner-bubbles i:nth-child(3) {width:64px;right:6%;top:17%}
+.banner-bubbles i:last-child {width:25px;right:13%;top:44%}
+.brand-lockup .dental-logo {width:52px;height:52px;filter:drop-shadow(0 3px 2px #005f6540)}
+@media(max-width:1200px) {
+  .banner-bubbles i:nth-child(2),.banner-bubbles i:last-child {display:none}
+  .banner-bubbles i:first-child {left:-20px}
+  .banner-bubbles i:nth-child(3) {right:-30px}
+}
+@media(max-width:767px) {
+  .detail-heading {flex-direction:column;text-align:center;gap:24px}
+  .detail-heading .dental-icon {width:105px}
+  .detail-heading div > span {text-wrap:balance}
+  .banner-bubbles i:first-child {left:9%;top:12%;width:26px}
+  .banner-bubbles i:nth-child(3) {right:7%;width:39px}
+  .brand-lockup .dental-logo {width:48px;height:48px}
+  .material-banner::before,.material-banner::after {top:92%}
+}
+@keyframes brand-lift {50% {transform:translateY(-2px) rotateY(14deg) rotate(-3deg)}}
+@keyframes bubble-drift {to {transform:translateY(-8px) scale(1.06)}}
+@media(prefers-reduced-motion:no-preference) {
+  .brand-lockup .dental-logo {animation:brand-lift 5s ease-in-out infinite}
+  .banner-bubbles i,.activity-art::before,.activity-art::after {animation:bubble-drift 4s ease-in-out infinite alternate}
+  .banner-bubbles i:nth-child(even),.activity-art::after {animation-delay:-3s}
+  .activity-stage img {animation:dental-float 4s ease-in-out infinite}
+  .activity-card:nth-child(even) img {animation-delay:-2s}
+  .activity-stage,.activity-card {transition:transform .35s ease}
+  @media(hover:hover) {
+    .activity-card:hover {transform:translateY(-4px)}
+    .activity-card:hover .activity-stage {transform:perspective(450px) rotateY(-9deg) rotateZ(-3deg) scale(1.06)}
+  }
+}

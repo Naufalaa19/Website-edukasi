@@ -1,3 +1,4 @@
+import { DentalLogo } from '../components/DentalIcon';
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { useLocation } from 'react-router';
@@ -69,12 +70,12 @@ export default function Login() {
     <div className="font-friendly min-h-screen grid lg:grid-cols-[1.05fr_1fr] bg-[#f3fbf9]">
       {/* Sisi visual */}
       <div className="relative hidden lg:block overflow-hidden bg-teal-900">
-        <img src={HERO} alt="Dokter gigi memeriksa gigi anak di klinik" className="absolute inset-0 w-full h-full object-cover opacity-60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-teal-950 via-teal-900/60 to-teal-700/30" />
+        <img src={HERO} alt="Dokter gigi memeriksa gigi anak di klinik" className="absolute inset-0 w-full h-full object-cover opacity-95" />
+        <div className="absolute inset-0 bg-gradient-to-t from-teal-950 via-teal-950/65 to-teal-900/25" />
         <div className="relative h-full flex flex-col justify-between p-12 text-white">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl">🦷</div>
-            <span className="font-display text-xl">EduKesgi</span>
+            <DentalLogo />
+            <span className="font-display text-2xl font-semibold">EduKesgi</span>
           </div>
           <div>
             <p className="inline-flex items-center gap-2 text-sm bg-white/15 backdrop-blur px-3.5 py-1.5 rounded-full mb-5">
@@ -105,15 +106,15 @@ export default function Login() {
       </div>
 
       {/* Form */}
-      <div className="flex items-center justify-center px-5 py-10 sm:px-10">
-        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="w-full max-w-md">
+      <div className="entry-panel flex items-center justify-center px-4 py-6 sm:px-8">
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="entry-card w-full max-w-lg">
           {dbMissing && (
             <div role="alert" className="mb-5 text-xs leading-relaxed text-amber-800 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3">
               <strong>Database belum disiapkan.</strong> Pemilik situs: jalankan isi <code>supabase/schema.sql</code> di Supabase → SQL Editor. Sebelum itu, akun dan nilai belum bisa tersimpan.
             </div>
           )}
           <div className="lg:hidden flex items-center gap-2 mb-6">
-            <span className="w-10 h-10 rounded-2xl bg-teal-600 flex items-center justify-center text-xl">🦷</span>
+            <DentalLogo />
             <span className="font-display text-xl text-teal-800">EduKesgi</span>
           </div>
 
@@ -208,7 +209,7 @@ export default function Login() {
             </button>
           </form>
 
-          <p className="text-xs text-gray-400 mt-6 leading-relaxed text-center">
+          <p className="text-xs text-slate-600 mt-6 leading-relaxed text-center">
             Dengan masuk, Anda menyetujui bahwa peneliti yang berwenang dapat melihat riwayat login, konfirmasi bacaan, dan nilai kuesioner Anda untuk penelitian edukasi kesehatan gigi. Persetujuan eksplisit diminta pada langkah berikutnya.
           </p>
         </motion.div>

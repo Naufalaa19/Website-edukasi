@@ -1,51 +1,43 @@
-import { AlertTriangle, Shield, Stethoscope, Sparkles, Droplets, Apple, Heart, Activity } from 'lucide-react';
+import { DentalIcon, dentalTone } from '../components/DentalIcon';
 
 const features = [
   {
-    icon: Shield,
-    color: 'bg-teal-50 text-teal-600',
+    icon: 'proteksi',
     title: 'Pencegahan Karies Gigi',
     desc: 'Karies gigi dapat dicegah dengan menyikat gigi 2x sehari menggunakan pasta berfluoride, membatasi gula, dan melakukan pemeriksaan rutin.',
   },
   {
-    icon: AlertTriangle,
-    color: 'bg-amber-50 text-amber-600',
+    icon: 'radang',
     title: 'Penyakit Gusi',
     desc: 'Gingivitis dan periodontitis disebabkan oleh plak yang menumpuk di garis gusi. Gusi merah, bengkak, dan berdarah adalah tanda peringatan awal.',
   },
   {
-    icon: Stethoscope,
-    color: 'bg-blue-50 text-blue-600',
+    icon: 'medis',
     title: 'Perawatan Medis Gigi',
     desc: 'Scaling, tambal gigi, perawatan saluran akar, dan prosedur lainnya membantu mengatasi masalah gigi sebelum berkembang lebih serius.',
   },
   {
-    icon: Sparkles,
-    color: 'bg-purple-50 text-purple-600',
+    icon: 'bersih',
     title: 'Kebersihan Mulut Optimal',
     desc: 'Kombinasi sikat gigi, benang gigi, sikat lidah, dan obat kumur antiseptik menciptakan kebersihan mulut yang menyeluruh.',
   },
   {
-    icon: Droplets,
-    color: 'bg-cyan-50 text-cyan-600',
+    icon: 'air',
     title: 'Fluoride & Air Putih',
     desc: 'Air putih membantu membersihkan sisa makanan dan bakteri. Fluoride memperkuat email gigi dan mencegah demineralisasi.',
   },
   {
-    icon: Apple,
-    color: 'bg-green-50 text-green-600',
+    icon: 'sayur',
     title: 'Nutrisi untuk Gigi Sehat',
     desc: 'Kalsium, fosfor, dan vitamin D memperkuat gigi. Sayur dan buah segar merangsang produksi air liur yang melindungi gigi.',
   },
   {
-    icon: Heart,
-    color: 'bg-rose-50 text-rose-600',
+    icon: 'jantung',
     title: 'Gigi & Kesehatan Tubuh',
     desc: 'Kesehatan mulut yang buruk berhubungan dengan penyakit jantung, diabetes, dan komplikasi kehamilan. Jaga gigi = jaga tubuh.',
   },
   {
-    icon: Activity,
-    color: 'bg-orange-50 text-orange-600',
+    icon: 'deteksi',
     title: 'Deteksi Dini Masalah Gigi',
     desc: 'Pemeriksaan rutin setiap 6 bulan membantu mendeteksi karies, keretakan, perubahan jaringan lunak, bahkan kanker mulut sejak dini.',
   },
@@ -74,15 +66,14 @@ export function Features() {
           {features.map((feat, i) => (
             <div
               key={i}
-              className="bg-white rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group"
+              data-tone={dentalTone(feat.icon)}
+              className="dental-card feature-frame p-6"
             >
-              <div className={`w-12 h-12 rounded-xl ${feat.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                <feat.icon size={22} />
-              </div>
-              <h3 className="text-gray-900 mb-2" style={{ fontSize: '0.95rem', fontWeight: 600 }}>
+              <DentalIcon topic={feat.icon} />
+              <h3 className="text-gray-900 mb-2" style={{ fontSize: '1.08rem', fontWeight: 700 }}>
                 {feat.title}
               </h3>
-              <p className="text-gray-500 text-sm leading-relaxed">
+              <p className="text-slate-600 text-sm leading-relaxed">
                 {feat.desc}
               </p>
             </div>

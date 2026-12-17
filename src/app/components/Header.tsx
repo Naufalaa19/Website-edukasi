@@ -1,3 +1,4 @@
+import { DentalLogo } from '../components/DentalIcon';
 import { useState } from 'react';
 import { Menu, X, BookOpen, Gamepad2, HelpCircle, MessageSquare, Timer, ClipboardList, LogOut } from 'lucide-react';
 import { useAuth } from '../lib/auth';
@@ -26,18 +27,14 @@ export function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-teal-600 flex items-center justify-center">
-              <svg viewBox="0 0 24 24" fill="white" className="w-6 h-6">
-                <path d="M12 2C8 2 4 5 4 8c0 2 1 4 1 6s-1 4-1 6c0 1.5 1.5 2 3 2 1 0 2-.5 2.5-1.5L12 18l2.5 2.5C15 21.5 16 22 17 22c1.5 0 3-.5 3-2 0-2-1-4-1-6s1-4 1-6c0-3-4-6-8-6z"/>
-              </svg>
-            </div>
+          <Link to="/" className="brand-lockup flex shrink-0 items-center gap-2">
+            <DentalLogo />
             <div>
-              <span className="text-teal-700 font-bold text-lg leading-tight block">EduKesgi</span>
-              <span className="text-gray-500 text-xs block -mt-0.5 whitespace-nowrap">Kesehatan Gigi & Mulut</span>
+              <span className="text-teal-800 font-bold text-xl leading-tight block">EduKesgi</span>
+              <span className="text-slate-600 text-xs block whitespace-nowrap">Kesehatan Gigi & Mulut</span>
             </div>
           </Link>
 
