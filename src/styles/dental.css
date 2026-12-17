@@ -245,3 +245,48 @@
     .activity-card:hover .activity-stage {transform:perspective(450px) rotateY(-9deg) rotateZ(-3deg) scale(1.06)}
   }
 }
+
+/* Games, quiz and mission screens share the same 3D art language. */
+[data-activity=brush] { --tone:#4fdccb; --ink:#006b66 }
+[data-activity=food] { --tone:#9bdc6c; --ink:#2f6d1b }
+[data-activity=match] { --tone:#c09cff; --ink:#6038b0 }
+.page-soft { background:radial-gradient(ellipse at 100% 8%,#d8f5ef,transparent 45%),radial-gradient(ellipse at 0% 60%,#e7edff,transparent 45%),radial-gradient(ellipse at 90% 95%,#fff0da,transparent 50%),#f4fbfa }
+.mission-bg {
+  position:relative;
+  isolation:isolate;
+  background:radial-gradient(ellipse at 95% 0%,#b8efe5,transparent 42%),radial-gradient(ellipse at 0% 38%,#d3e6ff,transparent 42%),radial-gradient(ellipse at 100% 88%,#ffe6bd,transparent 45%),#effaf7;
+}
+.mission-bg::before,.mission-bg::after {
+  content:'';
+  position:absolute;
+  z-index:-1;
+  border-radius:50%;
+  aspect-ratio:1;
+  pointer-events:none;
+  background:radial-gradient(circle at 30% 22%,white,transparent 16%),linear-gradient(135deg,#ffffffa0,#9be7dc45);
+  box-shadow:inset 2px 3px 6px #fffc,inset -4px -6px 10px #1795a21f,0 8px 16px #0a687012;
+}
+.mission-bg::before {width:86px;left:4%;top:16%}
+.mission-bg::after {width:58px;right:5%;top:62%}
+.art3d {object-fit:contain;filter:drop-shadow(0 6px 4px #12294a29);user-select:none}
+.stage-orb {
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,#fff,#d9f4ee 70%);
+  box-shadow:inset 0 -4px 6px #17967e22,0 6px 10px #0a5f5a1a;
+}
+.stage-orb .art3d {width:54px;height:54px}
+.hero-art {display:inline-grid;place-items:center;width:140px;height:140px;margin-bottom:12px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fffffff0,color-mix(in srgb,var(--tone) 40%,white) 80%);box-shadow:inset 0 -9px 14px #1648562b,0 12px 26px #001d3755,0 0 0 12px #ffffff17,0 0 0 26px #ffffff0d}
+.hero-art img {width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 7px 4px #0e204238)}
+.page-hero h1 {text-wrap:balance;text-shadow:0 3px 8px #08213b45}
+.page-hero p {color:#f1fffc}
+@media(max-width:480px){.hero-art{width:112px;height:112px}}
+@media(prefers-reduced-motion:no-preference) {
+  .hero-art img,.stage-orb .art3d {animation:dental-float 4.2s ease-in-out infinite}
+  .hero-art {animation:brand-lift 6s ease-in-out infinite}
+  .mission-bg::before,.mission-bg::after {animation:bubble-drift 5s ease-in-out infinite alternate}
+}

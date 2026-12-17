@@ -1,3 +1,4 @@
+import { HeroBanner } from '../components/ActivityArt';
 import { useState, useCallback, type ReactElement } from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
@@ -252,11 +253,10 @@ export default function GameUlarTangga() {
     <div className="min-h-screen bg-gray-50">
       <Header />
 
-      <div className="bg-gradient-to-br from-emerald-500 to-teal-700 pt-24 pb-12 px-4 text-center">
-        <div className="text-5xl mb-3">🎲</div>
+      <HeroBanner icon="ladder">
         <h1 className="text-white mb-2" style={{ fontSize: '2rem', fontWeight: 700 }}>Ular Tangga Kesehatan Gigi</h1>
         <p className="text-emerald-100">Belajar kebiasaan gigi sehat sambil bermain! Hindari ular, naiki tangga!</p>
-      </div>
+      </HeroBanner>
 
       <div className="max-w-6xl mx-auto px-4 py-8">
         <Link to="/games" className="flex items-center gap-2 text-teal-600 hover:text-teal-700 text-sm font-medium mb-6">

@@ -1,7 +1,8 @@
+import { Art3D } from './ActivityArt';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
-import { Check, X, ArrowLeft, ArrowRight, Star, Trophy, RotateCcw, CloudOff, Home, CheckCircle2, XCircle } from 'lucide-react';
+import { Check, X, ArrowLeft, ArrowRight, Star, RotateCcw, CloudOff, Home, CheckCircle2, XCircle } from 'lucide-react';
 import { questions, answerKey, getCategory, stagePlan } from '../data/evaluasiQuestions';
 import { useAuth } from '../lib/auth';
 
@@ -15,10 +16,10 @@ const stageStarts = stagePlan.map((_, i) => stagePlan.slice(0, i).reduce((n, g) 
 const stageIndexOf = (idx: number) => stageStarts.filter((st) => st <= idx).length - 1;
 const stageEndOf = (stage: number) => stageStarts[stage] + stagePlan[stage].length - 1;
 const stages = [
-  { name: 'Pos Kebiasaan Menyikat', emoji: '🪥', blurb: 'Sikat, pasta, dan waktu menyikat', color: 'from-teal-400 to-emerald-500' },
-  { name: 'Pos Gula & Karies', emoji: '🍬', blurb: 'Makanan, minuman, dan gigi berlubang', color: 'from-amber-400 to-orange-500' },
-  { name: 'Pos Dokter Gigi', emoji: '🩺', blurb: 'Kapan dan mengapa perlu periksa', color: 'from-sky-400 to-indigo-500' },
-  { name: 'Pos Mitos & Fakta', emoji: '🔎', blurb: 'Gusi, rasa ngilu, dan kebiasaan', color: 'from-fuchsia-400 to-rose-500' },
+  { name: 'Pos Kebiasaan Menyikat', art: 'stage-brush', blurb: 'Sikat, pasta, dan waktu menyikat', color: 'from-teal-400 to-emerald-500' },
+  { name: 'Pos Gula & Karies', art: 'stage-sugar', blurb: 'Makanan, minuman, dan gigi berlubang', color: 'from-amber-400 to-orange-500' },
+  { name: 'Pos Dokter Gigi', art: 'stage-doctor', blurb: 'Kapan dan mengapa perlu periksa', color: 'from-sky-400 to-indigo-500' },
+  { name: 'Pos Mitos & Fakta', art: 'stage-myth', blurb: 'Gusi, rasa ngilu, dan kebiasaan', color: 'from-fuchsia-400 to-rose-500' },
 ];
 
 const rankTitle = (s: number) =>
@@ -96,7 +97,7 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
     }, 420);
   }
 
-  const wrap = 'font-friendly min-h-screen scroll-mt-16 bg-gradient-to-b from-[#e8f7f3] via-[#f6fbf9] to-[#fff8ec]';
+  const wrap = 'mission-bg font-friendly min-h-screen scroll-mt-16';
 
   // ─── INTRO ───
   if (phase === 'intro') {
@@ -104,7 +105,7 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
       <div ref={topRef} className={wrap}>
         <div className="max-w-3xl mx-auto px-5 py-10 sm:py-14">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center">
-            <motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 2.4 }} className="text-7xl mb-3 select-none">🦷</motion.div>
+            <motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 2.4 }} className="mb-3 select-none"><Art3D name={mode === 'pretest' ? 'pretest' : 'finish'} className="mx-auto h-36 w-36 sm:h-44 sm:w-44" /></motion.div>
             <p className="text-xs font-extrabold tracking-[0.2em] text-teal-600 mb-2">{c.kicker}</p>
             <h1 className="font-display text-4xl sm:text-5xl text-teal-950 mb-3 leading-tight">{c.title}</h1>
             <p className="text-lg text-teal-900/80 mb-1">Selamat datang, <strong>{firstName || 'Bapak/Ibu'}</strong>! 🎉</p>
@@ -115,7 +116,7 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
             {stages.map((s, i) => (
               <motion.div key={s.name} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.08 }}
                 className="flex items-center gap-4 bg-white rounded-3xl p-4 border-2 border-white shadow-sm">
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${s.color} flex items-center justify-center text-2xl shadow-md`}>{s.emoji}</div>
+                <div className="stage-orb"><Art3D name={s.art} /></div>
                 <div className="min-w-0">
                   <p className="text-[11px] font-extrabold text-gray-400 tracking-wider">POS {i + 1} · {stagePlan[i].length} PERNYATAAN</p>
                   <p className="font-display text-lg text-teal-950 leading-tight">{s.name}</p>
@@ -157,7 +158,7 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
             <motion.span key={i} className="absolute text-2xl" style={{ left: `${8 + i * 17}%`, top: '-4%' }}
               animate={{ y: [0, 260], opacity: [1, 0], rotate: [0, 40] }} transition={{ duration: 2 + (i % 3) * 0.4, repeat: Infinity, delay: i * 0.25 }}>{e}</motion.span>
           ))}
-          <div className={`mx-auto w-24 h-24 rounded-full bg-gradient-to-br ${s.color} flex items-center justify-center text-5xl shadow-lg mb-4`}>{s.emoji}</div>
+          <Art3D name={s.art} className="mx-auto mb-3 h-32 w-32" />
           <p className="text-xs font-extrabold tracking-[0.18em] text-teal-600 mb-1">POS {stageIdx + 1} SELESAI!</p>
           <h2 className="font-display text-3xl text-teal-950 mb-2">Lencana "{s.name.replace('Pos ', '')}"</h2>
           <p className="text-gray-500 mb-5">Hebat, {firstName || 'Bapak/Ibu'}! {stagePlan.length - stageIdx - 1 > 0 ? `Tinggal ${stagePlan.length - stageIdx - 1} pos lagi.` : ''}</p>
@@ -203,7 +204,7 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
       <div ref={topRef} className={wrap}>
         <div className="max-w-2xl mx-auto px-5 py-10">
           <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="bg-white rounded-[2rem] shadow-2xl shadow-teal-900/10 p-8 text-center">
-            <Trophy size={44} className="mx-auto text-amber-400 mb-2" />
+            <Art3D name="trophy" className="mx-auto mb-1 h-28 w-28" />
             <p className="text-xs font-extrabold tracking-[0.18em] text-teal-600 mb-1">MISI SELESAI</p>
             <div className="flex justify-center gap-1.5 mb-3">
               {[1, 2, 3].map((n) => (
@@ -269,7 +270,7 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
       <div className="max-w-2xl mx-auto px-4 sm:px-5 pt-5 pb-10">
         {/* HUD */}
         <div className="flex items-center justify-between mb-4">
-          <span className="font-display text-teal-800 flex items-center gap-2"><span className="text-xl">🦷</span><span className="hidden sm:inline">{c.title}</span></span>
+          <span className="font-display text-teal-800 flex items-center gap-2"><Art3D name="mascot" className="h-9 w-9" /><span className="hidden sm:inline">{c.title}</span></span>
           <span className="px-3 py-1.5 rounded-full bg-teal-100 text-teal-700 text-sm font-bold">{answeredCount}/{questions.length} terjawab</span>
         </div>
 
@@ -280,7 +281,7 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
               <div className={`h-2.5 rounded-full overflow-hidden ${i < stageIdx ? 'bg-teal-500' : 'bg-teal-100'}`}>
                 {i === stageIdx && <div className="h-full bg-gradient-to-r from-teal-400 to-emerald-500 rounded-full transition-all duration-500" style={{ width: `${((inStage + (answers[q.no] ? 1 : 0)) / stageSize) * 100}%` }} />}
               </div>
-              <p className={`text-center text-lg mt-1 ${i <= stageIdx ? '' : 'grayscale opacity-40'}`}>{i < stageIdx ? '✅' : st.emoji}</p>
+              <p className={`relative mx-auto mt-1 h-9 w-9 ${i <= stageIdx ? '' : 'grayscale opacity-40'}`}><Art3D name={st.art} className="h-9 w-9" />{i < stageIdx && <Check size={14} strokeWidth={3} className="absolute -bottom-1 -right-1 rounded-full bg-emerald-500 p-0.5 text-white" />}</p>
             </div>
           ))}
         </div>
@@ -294,7 +295,7 @@ export function MissionTest({ mode, continueTo = '/' }: { mode: Mode; continueTo
         <motion.div key={q.no} initial={{ opacity: 0, x: 40, rotate: 1.5 }} animate={{ opacity: 1, x: 0, rotate: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 22 }}
           className="bg-white rounded-[2rem] shadow-xl shadow-teal-900/8 border-2 border-white p-6 sm:p-9 mb-5">
           <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r ${s.color} text-white text-xs font-extrabold tracking-wider mb-5`}>
-            {s.emoji} PERNYATAAN {inStage + 1}/{stageSize}
+            <Art3D name={s.art} className="h-6 w-6 -my-1" /> PERNYATAAN {inStage + 1}/{stageSize}
           </div>
           <p className="font-display text-2xl sm:text-[1.7rem] leading-snug text-teal-950 min-h-[8rem]">{q.text}</p>
           <p className="text-sm text-gray-400 mt-4">Apakah pernyataan di atas benar atau salah?</p>

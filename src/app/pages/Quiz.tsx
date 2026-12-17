@@ -1,3 +1,4 @@
+import { Art3D, HeroBanner } from '../components/ActivityArt';
 import { useEffect, useRef, useState } from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
@@ -188,11 +189,13 @@ export default function Quiz() {
   const [results, setResults] = useState<{ correct: boolean; selected: number }[]>([]);
   const [finished, setFinished] = useState(false);
   const cardTop = useRef<HTMLDivElement>(null);
-  const firstRender = useRef(true);
+  const lastView = useRef({ started: false, finished: false, currentIndex: 0 });
 
   // Saat mulai/pindah soal, gulirkan ke awal kartu di bawah navbar tetap agar bagian atas soal tidak tertutup
   useEffect(() => {
-    if (firstRender.current) { firstRender.current = false; return; }
+    const last = lastView.current;
+    lastView.current = { started, finished, currentIndex };
+    if (last.started === started && last.finished === finished && last.currentIndex === currentIndex) return;
     cardTop.current?.scrollIntoView({ block: 'start' });
   }, [started, finished, currentIndex]);
 
@@ -231,33 +234,30 @@ export default function Quiz() {
   const percentage = Math.round((score / total) * 100);
   const getStars = () => percentage >= 87 ? 3 : percentage >= 60 ? 2 : 1;
   const getGrade = () => {
-    if (percentage >= 87) return { label: 'Luar Biasa!', sub: 'Anda ahli kesehatan gigi!', emoji: '🏆', color: 'text-teal-600' };
-    if (percentage >= 60) return { label: 'Bagus!', sub: 'Pengetahuan Anda cukup baik tentang kesehatan gigi.', emoji: '😊', color: 'text-blue-600' };
-    return { label: 'Perlu Belajar Lagi', sub: 'Yuk, baca materi edukasi kami untuk menambah pengetahuan!', emoji: '📚', color: 'text-amber-600' };
+    if (percentage >= 87) return { label: 'Luar Biasa!', sub: 'Anda ahli kesehatan gigi!', art: 'trophy', color: 'text-teal-600' };
+    if (percentage >= 60) return { label: 'Bagus!', sub: 'Pengetahuan Anda cukup baik tentang kesehatan gigi.', art: 'mascot', color: 'text-blue-600' };
+    return { label: 'Perlu Belajar Lagi', sub: 'Yuk, baca materi edukasi kami untuk menambah pengetahuan!', art: 'books', color: 'text-amber-600' };
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen page-soft">
       <Header />
 
       {/* Hero */}
-      <div className="bg-gradient-to-br from-indigo-600 to-purple-700 pt-24 pb-12 px-4">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="text-5xl mb-4">❓</div>
+      <HeroBanner icon="quiz">
           <h1 className="text-white mb-3" style={{ fontSize: '2.25rem', fontWeight: 700 }}>
             Quiz Kesehatan Gigi & Mulut
           </h1>
           <p className="text-indigo-100 text-lg">
             Uji seberapa jauh pengetahuan Anda tentang kesehatan gigi dan mulut. 15 soal pilihan ganda!
           </p>
-        </div>
-      </div>
+      </HeroBanner>
 
       <div ref={cardTop} className="max-w-3xl mx-auto px-4 py-12 scroll-mt-16">
         {/* START SCREEN */}
         {!started && !finished && (
           <div className="bg-white rounded-3xl shadow-sm p-8 text-center border border-gray-100">
-            <div className="text-5xl mb-5">🦷</div>
+            <Art3D name="mascot" className="mx-auto mb-4 h-28 w-28" />
             <h2 className="text-gray-800 mb-3" style={{ fontSize: '1.5rem', fontWeight: 700 }}>
               Siap Mulai Quiz?
             </h2>
@@ -267,12 +267,12 @@ export default function Quiz() {
 
             <div className="grid grid-cols-3 gap-4 mb-8 max-w-sm mx-auto">
               {[
-                { icon: '📝', label: '15 Soal', sub: 'Pilihan ganda' },
-                { icon: '⏱️', label: 'Bebas Waktu', sub: 'Tidak ada batas' },
-                { icon: '📊', label: '15 Topik', sub: 'Komprehensif' },
+                { icon: 'books', label: '15 Soal', sub: 'Pilihan ganda' },
+                { icon: 'pretest', label: 'Bebas Waktu', sub: 'Tidak ada batas' },
+                { icon: 'trophy', label: '15 Topik', sub: 'Komprehensif' },
               ].map((item, i) => (
-                <div key={i} className="bg-gray-50 rounded-2xl p-4 text-center">
-                  <div className="text-2xl mb-1">{item.icon}</div>
+                <div key={i} className="rounded-2xl p-4 text-center bg-gradient-to-b from-white to-indigo-50 border border-indigo-100">
+                  <Art3D name={item.icon} className="mx-auto mb-1 h-12 w-12" />
                   <div className="text-gray-800 text-sm font-medium">{item.label}</div>
                   <div className="text-gray-400 text-xs">{item.sub}</div>
                 </div>
@@ -395,7 +395,7 @@ export default function Quiz() {
         {finished && (
           <div className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
             <div className="bg-gradient-to-br from-indigo-50 to-purple-50 p-8 text-center border-b border-gray-100">
-              <div className="text-6xl mb-3">{getGrade().emoji}</div>
+              <Art3D name={getGrade().art} className="mx-auto mb-3 h-28 w-28" />
               <div className="flex justify-center gap-1 mb-3">
                 {[...Array(3)].map((_, i) => (
                   <Star key={i} size={28} fill={i < getStars() ? '#f59e0b' : '#e5e7eb'} className={i < getStars() ? 'text-amber-400' : 'text-gray-300'} />

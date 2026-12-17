@@ -1,3 +1,4 @@
+import { Art3D, HeroBanner } from '../components/ActivityArt';
 import { useState, useEffect, useRef } from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
@@ -90,11 +91,10 @@ export default function BrushingTimer() {
     <div className="min-h-screen bg-gradient-to-br from-teal-50 to-cyan-50">
       <Header />
 
-      <div className="bg-gradient-to-br from-teal-600 to-cyan-700 pt-24 pb-12 px-4 text-center">
-        <div className="text-5xl mb-3">⏱️</div>
+      <HeroBanner icon="timer">
         <h1 className="text-white mb-2" style={{ fontSize: '2rem', fontWeight: 700 }}>Timer Sikat Gigi 2 Menit</h1>
         <p className="text-teal-100">Panduan sikat gigi si kecil sesuai standar WHO — 30 detik per area!</p>
-      </div>
+      </HeroBanner>
 
       <div className="max-w-xl mx-auto px-4 py-8">
         <Link to="/games" className="flex items-center gap-2 text-teal-600 hover:text-teal-700 text-sm mb-6">
@@ -142,7 +142,7 @@ export default function BrushingTimer() {
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
                   <div className="text-5xl mb-1">
-                    {isFinished ? '🎉' : isRunning ? SECTIONS[currentSection]?.emoji : '🦷'}
+                    {isFinished ? <Art3D name="finish" className="h-16 w-16" /> : isRunning ? SECTIONS[currentSection]?.emoji : <Art3D name="mascot" className="h-16 w-16" />}
                   </div>
                   <div className="text-4xl font-black text-gray-800" style={{ fontVariantNumeric: 'tabular-nums' }}>
                     {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}

@@ -1,3 +1,4 @@
+import { HeroBanner } from '../components/ActivityArt';
 import { useState } from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
@@ -253,11 +254,10 @@ export default function GameParents() {
       <Header />
 
       {/* Hero */}
-      <div className="bg-gradient-to-br from-orange-500 to-amber-600 pt-24 pb-12 px-4 text-center">
-        <div className="text-5xl mb-3">👨‍👩‍👧</div>
+      <HeroBanner icon="parents">
         <h1 className="text-white mb-2" style={{ fontSize: '2rem', fontWeight: 700 }}>Orang Tua Cerdas</h1>
         <p className="text-orange-100">Ambil keputusan terbaik untuk kesehatan gigi Si Kecil</p>
-      </div>
+      </HeroBanner>
 
       <div className="max-w-2xl mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-6">

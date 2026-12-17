@@ -1,3 +1,4 @@
+import { HeroBanner } from '../components/ActivityArt';
 import { useState, useRef, useMemo, useCallback } from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
@@ -192,11 +193,10 @@ export default function GameTTS() {
     <div className="min-h-screen bg-gray-50">
       <Header />
 
-      <div className="bg-gradient-to-br from-amber-500 to-orange-600 pt-24 pb-12 px-4 text-center">
-        <div className="text-5xl mb-3">📝</div>
+      <HeroBanner icon="crossword">
         <h1 className="text-white mb-2" style={{ fontSize: '2rem', fontWeight: 700 }}>TTS Kesehatan Gigi & Mulut</h1>
         <p className="text-amber-100">Teka-Teki Silang istilah kesehatan gigi — klik kotak lalu ketik jawaban Anda!</p>
-      </div>
+      </HeroBanner>
 
       <div className="max-w-6xl mx-auto px-4 py-8">
         {/* Toolbar */}

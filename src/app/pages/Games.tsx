@@ -1,3 +1,4 @@
+import { ActivityArt, HeroBanner } from '../components/ActivityArt';
 import { useEffect, useState } from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
@@ -435,8 +436,7 @@ const GAMES = [
     id: 'brush',
     title: 'Sikat Semua Gigi!',
     desc: 'Klik semua bagian mulut sebelum waktu habis. Latih kebiasaan menyikat gigi yang lengkap!',
-    emoji: '🪥',
-    color: 'from-teal-400 to-cyan-500',
+    icon: 'brush',
     badge: 'Aksi Cepat',
     badgeColor: 'bg-teal-100 text-teal-700',
     route: null,
@@ -445,8 +445,7 @@ const GAMES = [
     id: 'food',
     title: 'Baik atau Buruk?',
     desc: 'Pilah makanan yang baik dan buruk untuk gigi. Kenali mana yang bisa merusak email gigi!',
-    emoji: '🍎',
-    color: 'from-green-400 to-teal-500',
+    icon: 'food',
     badge: 'Edukasi',
     badgeColor: 'bg-green-100 text-green-700',
     route: null,
@@ -455,8 +454,7 @@ const GAMES = [
     id: 'match',
     title: 'Cocokkan Masalah Gigi!',
     desc: 'Hubungkan nama masalah gigi dengan gejalanya. Uji seberapa paham Anda tentang kesehatan gigi!',
-    emoji: '🔗',
-    color: 'from-purple-400 to-pink-500',
+    icon: 'match',
     badge: 'Pengetahuan',
     badgeColor: 'bg-purple-100 text-purple-700',
     route: null,
@@ -468,8 +466,7 @@ const EXTRA_GAMES = [
     route: '/games/tts',
     title: 'TTS Kesehatan Gigi',
     desc: 'Teka-Teki Silang 8 kata seputar istilah kesehatan gigi dan mulut. Uji kosakata medis Anda!',
-    emoji: '📝',
-    color: 'from-amber-400 to-orange-500',
+    icon: 'crossword',
     badge: 'Teka-Teki',
     badgeColor: 'bg-amber-100 text-amber-700',
   },
@@ -477,8 +474,7 @@ const EXTRA_GAMES = [
     route: '/games/ular-tangga',
     title: 'Ular Tangga Gigi Sehat',
     desc: 'Permainan ular tangga klasik dengan edukasi kesehatan gigi! Hindari kebiasaan buruk, naiki tangga kebaikan.',
-    emoji: '🎲',
-    color: 'from-emerald-400 to-teal-600',
+    icon: 'ladder',
     badge: '2 Pemain',
     badgeColor: 'bg-emerald-100 text-emerald-700',
   },
@@ -486,8 +482,7 @@ const EXTRA_GAMES = [
     route: '/games/ortu',
     title: 'Orang Tua Cerdas',
     desc: '8 skenario nyata keputusan kesehatan gigi anak. Seberapa siap Anda menjaga senyum si kecil?',
-    emoji: '👨‍👩‍👧',
-    color: 'from-orange-400 to-rose-500',
+    icon: 'parents',
     badge: 'Untuk Orang Tua',
     badgeColor: 'bg-orange-100 text-orange-700',
   },
@@ -495,8 +490,7 @@ const EXTRA_GAMES = [
     route: '/tools/timer',
     title: 'Timer Sikat Gigi 2 Menit',
     desc: 'Timer interaktif dengan panduan area per area. Bantu anak menyikat gigi dengan benar dan menyenangkan!',
-    emoji: '⏱️',
-    color: 'from-teal-400 to-cyan-600',
+    icon: 'timer',
     badge: 'Alat Bantu',
     badgeColor: 'bg-teal-100 text-teal-700',
   },
@@ -509,21 +503,18 @@ export default function Games() {
   const [activeGame, setActiveGame] = useState<string | null>(null);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen page-soft">
       <Header />
 
       {/* Page Hero */}
-      <div className="bg-gradient-to-br from-teal-600 to-cyan-700 pt-24 pb-12 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="text-5xl mb-4">🎮</div>
-          <h1 className="text-white mb-3" style={{ fontSize: '2.25rem', fontWeight: 700 }}>
-            Games Kesehatan Gigi
-          </h1>
-          <p className="text-teal-100 text-lg max-w-xl mx-auto">
-            Belajar kesehatan gigi dan mulut dengan cara yang menyenangkan! Main game, raih skor tertinggi!
-          </p>
-        </div>
-      </div>
+      <HeroBanner icon="games">
+        <h1 className="text-white mb-3" style={{ fontSize: '2.25rem', fontWeight: 700 }}>
+          Games Kesehatan Gigi
+        </h1>
+        <p className="text-teal-100 text-lg max-w-xl mx-auto">
+          Belajar kesehatan gigi dan mulut dengan cara yang menyenangkan! Main game, raih skor tertinggi!
+        </p>
+      </HeroBanner>
 
       <div className="max-w-5xl mx-auto px-4 py-12">
         {!activeGame ? (
@@ -545,15 +536,13 @@ export default function Games() {
                   <button
                     key={game.id}
                     onClick={() => setActiveGame(game.id)}
-                    className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 text-left group"
+                    data-activity={game.icon} className="activity-card text-left"
                   >
-                    <div className={`h-32 bg-gradient-to-br ${game.color} flex items-center justify-center`}>
-                      <span className="text-6xl group-hover:scale-110 transition-transform duration-300">{game.emoji}</span>
-                    </div>
-                    <div className="p-5">
+                    <ActivityArt icon={game.icon} />
+                    <div className="flex flex-1 flex-col p-5">
                       <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${game.badgeColor}`}>{game.badge}</span>
                       <h3 className="text-gray-800 mt-3 mb-2" style={{ fontWeight: 600, fontSize: '1rem' }}>{game.title}</h3>
-                      <p className="text-gray-500 text-xs leading-relaxed mb-4">{game.desc}</p>
+                      <p className="text-slate-600 text-sm leading-relaxed mb-4">{game.desc}</p>
                       <div className="flex items-center gap-1.5 text-teal-600 text-sm font-medium">
                         <Play size={14} /> Mainkan <ChevronRight size={14} />
                       </div>
@@ -575,16 +564,13 @@ export default function Games() {
                   <Link
                     key={game.route}
                     to={game.route}
-                    className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group"
+                    data-activity={game.icon} className="activity-card"
                   >
-                    <div className={`h-36 bg-gradient-to-br ${game.color} flex items-center justify-center relative`}>
-                      <span className="text-7xl group-hover:scale-110 transition-transform duration-300">{game.emoji}</span>
-                      <span className="absolute top-3 right-3 bg-white/20 text-white text-xs px-2.5 py-1 rounded-full backdrop-blur-sm">{game.badge}</span>
-                    </div>
-                    <div className="p-5">
+                    <ActivityArt icon={game.icon} badge={game.badge} />
+                    <div className="flex flex-1 flex-col p-5">
                       <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${game.badgeColor}`}>{game.badge}</span>
                       <h3 className="text-gray-800 mt-3 mb-2" style={{ fontWeight: 600, fontSize: '1rem' }}>{game.title}</h3>
-                      <p className="text-gray-500 text-xs leading-relaxed mb-4">{game.desc}</p>
+                      <p className="text-slate-600 text-sm leading-relaxed mb-4">{game.desc}</p>
                       <div className="flex items-center gap-1.5 text-teal-600 text-sm font-medium">
                         <Play size={14} /> Mainkan <ChevronRight size={14} />
                       </div>

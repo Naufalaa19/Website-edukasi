@@ -1,3 +1,4 @@
+import { Art3D } from '../components/ActivityArt';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { BookOpen, CheckCircle2, Lock } from 'lucide-react';
@@ -80,9 +81,10 @@ export default function Evaluasi() {
 
 function Notice({ icon, tone, title, children }: { icon: React.ReactNode; tone: 'teal' | 'amber'; title: string; children: React.ReactNode }) {
   return (
-    <div className="min-h-[70vh] flex items-center justify-center px-5 py-12 bg-gradient-to-b from-[#e8f7f3] to-[#fff8ec]">
+    <div className="mission-bg min-h-[70vh] flex items-center justify-center px-5 py-12">
       <div className="max-w-md w-full text-center bg-white rounded-3xl shadow-xl border border-gray-100 p-8">
-        <div className={`mx-auto w-16 h-16 rounded-full flex items-center justify-center mb-4 ${tone === 'teal' ? 'bg-teal-100 text-teal-700' : 'bg-amber-100 text-amber-700'}`}>{icon}</div>
+        <Art3D name={tone === 'teal' ? 'trophy' : 'books'} className="mx-auto mb-2 h-28 w-28" />
+        <span className="sr-only">{icon}</span>
         <h1 className="font-display text-2xl text-teal-950 mb-3">{title}</h1>
         {children}
       </div>
